@@ -246,8 +246,8 @@ function buildPracticeView(payload, ctx) {
   const onscreen = createOnscreenKeyboard();
   const keyboard = onscreen.wrap;
 
-  function paintKeyboard(pressed = null) {
-    onscreen.paint(state.segments, pressed);
+  function paintKeyboard(pressed = null, correct = true) {
+    onscreen.paint(state.segments, pressed, { correct });
   }
 
   /* ---------- controls ---------- */
@@ -431,7 +431,7 @@ function buildPracticeView(payload, ctx) {
       }
 
       paintHint();
-      paintKeyboard(key);
+      paintKeyboard(key, result.correct);
       syncHud();
       paintCombo();
 

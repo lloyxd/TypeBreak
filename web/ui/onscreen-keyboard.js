@@ -6,9 +6,16 @@
  */
 
 import { h } from '../dom.js';
-import { KEYBOARD_ROWS, describeChar } from '../core/keyboard.js';
+import { KEYBOARD_ROWS, describeChar, keyInfo } from '../core/keyboard.js';
 
 export const KEYBOARD_VISIBLE_KEY = 'typebreak-keyboard-visible';
+export const PRESSED_FLASH_MS = 90;
+export const WRONG_FLASH_MS = 180;
+
+function resolveKey(ch) {
+  if (typeof ch !== 'string' || ch.length === 0) return null;
+  return keyInfo(ch)?.key ?? ch.toLowerCase();
+}
 
 export function isKeyboardVisible() {
   try {
@@ -53,6 +60,8 @@ export function createOnscreenKeyboard() {
 
   const wrap = h('div.keyboard-reveal', null, board);
   const toggle = buildToggle();
+  let wrongTimer = null;
+  const pressedTimers = new Map();
 
   function apply(visible) {
     wrap.classList.toggle('is-off', !visible);
@@ -61,19 +70,61 @@ export function createOnscreenKeyboard() {
     toggle.classList.toggle('is-on', visible);
   }
 
-  function paint(segments = [], pressed = null) {
-    for (const el of keyEls.values()) el.classList.remove('active', 'pressed');
+  function clearPressed() {
+    for (const timer of pressedTimers.values()) clearTimeout(timer);
+    pressedTimers.clear();
+    for (const el of keyEls.values()) el.classList.remove('pressed');
+  }
+
+  function clearWrong() {
+    if (wrongTimer) {
+      clearTimeout(wrongTimer);
+      wrongTimer = null;
+    }
+    board.classList.remove('is-wrong');
+    for (const el of keyEls.values()) el.classList.remove('wrong');
+  }
+
+  function flashWrong(pressed = null) {
+    clearPressed();
+    clearWrong();
+    // Force a reflow so consecutive misses restart the vibration cleanly.
+    void board.offsetWidth;
+    board.classList.add('is-wrong');
+    const key = resolveKey(pressed);
+    const el = key ? keyEls.get(key) : null;
+    if (el) el.classList.add('wrong');
+    wrongTimer = setTimeout(clearWrong, WRONG_FLASH_MS);
+  }
+
+  function paint(segments = [], pressed = null, { correct = true } = {}) {
+    for (const el of keyEls.values()) el.classList.remove('active');
     const target = segments.find((segment) => segment.state === 'current');
     if (target) {
-      const active = keyEls.get(String(target.text[0]).toLowerCase());
+      const key = resolveKey(String(target.text[0]));
+      const active = key ? keyEls.get(key) : null;
       if (active) active.classList.add('active');
     }
-    if (pressed) {
-      const el = keyEls.get(pressed.toLowerCase());
-      if (el) {
-        el.classList.add('pressed');
-        setTimeout(() => el.classList.remove('pressed'), 90);
-      }
+    if (!pressed) {
+      clearPressed();
+      clearWrong();
+      return;
+    }
+    if (correct === false) {
+      flashWrong(pressed);
+      return;
+    }
+    const key = resolveKey(pressed);
+    const el = key ? keyEls.get(key) : null;
+    if (el) {
+      if (pressedTimers.has(key)) clearTimeout(pressedTimers.get(key));
+      el.classList.remove('wrong');
+      el.classList.add('pressed');
+      const timer = setTimeout(() => {
+        el.classList.remove('pressed');
+        pressedTimers.delete(key);
+      }, PRESSED_FLASH_MS);
+      pressedTimers.set(key, timer);
     }
   }
 
@@ -87,7 +138,7 @@ export function createOnscreenKeyboard() {
 
   apply(isKeyboardVisible());
 
-  return { wrap, toggle, paint, apply };
+  return { wrap, toggle, paint, apply, flashWrong };
 }
 
 function buildToggle() {

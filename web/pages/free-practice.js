@@ -129,7 +129,7 @@ function buildFreePracticeView(payload, { seconds }) {
       state.stats = result.stats;
       state.position = result.progress?.position ?? before;
       paintCharacters([before, state.position]);
-      keyboard.paint(state.segments, key);
+      keyboard.paint(state.segments, key, { correct: result.correct });
       if (result.finished) await finishRun();
     } catch (error) {
       toast(error.message);
