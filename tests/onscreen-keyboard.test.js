@@ -104,6 +104,23 @@ describe('on-screen keyboard preference', () => {
   });
 });
 
+describe('on-screen keyboard layout', () => {
+  test('omits the number row while keeping letter, punctuation, and space rows', async () => {
+    await withFakeDom(() => {
+      const kb = createOnscreenKeyboard();
+      const board = kb.wrap.children[0];
+      assert.equal(board.children.length, 4);
+      for (const digit of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']) {
+        assert.equal(findKey(board, digit), null, `digit ${digit} should not be rendered`);
+      }
+      assert.ok(findKey(board, 'q'));
+      assert.ok(findKey(board, 'a'));
+      assert.ok(findKey(board, 'z'));
+      assert.ok(findKey(board, 'space'));
+    });
+  });
+});
+
 describe('on-screen keyboard wrong-key flash feedback', () => {
   test('flashes the board and pressed key red when an incorrect key is pressed, then clears', async () => {
     await withFakeDom(async () => {
@@ -133,13 +150,13 @@ describe('on-screen keyboard wrong-key flash feedback', () => {
       const board = kb.wrap.children[0];
       const segments = [{ state: 'current', text: 'a' }];
 
-      kb.paint(segments, '!', { correct: false });
+      kb.paint(segments, '?', { correct: false });
       assert.equal(board.classList.contains('is-wrong'), true);
-      assert.equal(findKey(board, '1').classList.contains('wrong'), true);
+      assert.equal(findKey(board, '/').classList.contains('wrong'), true);
 
-      kb.paint(segments, '~', { correct: false });
+      kb.paint(segments, '1', { correct: false });
       assert.equal(board.classList.contains('is-wrong'), true);
-      assert.equal(findKey(board, '1').classList.contains('wrong'), false);
+      assert.equal(findKey(board, '/').classList.contains('wrong'), false);
 
       // Resetting with no pressed key clears immediately.
       kb.paint(segments);

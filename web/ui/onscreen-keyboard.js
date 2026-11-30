@@ -35,12 +35,14 @@ export function setKeyboardVisible(visible) {
   }
 }
 
+const ONSCREEN_ROWS = KEYBOARD_ROWS.filter((row) => row.id !== 'numbers');
+
 export function createOnscreenKeyboard() {
   const keyEls = new Map();
   const board = h(
     'div.keyboard',
     { 'aria-hidden': 'true' },
-    KEYBOARD_ROWS.map((row) =>
+    ONSCREEN_ROWS.map((row) =>
       h(
         'div.kb-row',
         null,
