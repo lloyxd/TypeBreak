@@ -214,7 +214,7 @@ function buildFreePracticeView(payload, { seconds }) {
   paintText();
   keyboard.paint(state.segments);
   state.timer = setInterval(tickTimer, 200);
-  queueMicrotask(() => input.focus());
+  requestAnimationFrame(() => input.focus());
 
   return h(
     'div.arena',
