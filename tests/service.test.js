@@ -354,6 +354,19 @@ describe('the adaptive payload', () => {
       assert.ok(service.lesson(rec.lessonId), `${rec.lessonId} should exist`);
     }
   });
+
+  test('assessment with forcePlan persists the regenerated plan for subsequent reads', () => {
+    const service = newService();
+    const initial = service.assessment();
+    const initialGeneratedAt = initial.plan.generatedAt;
+    clock.advance(60_000);
+    const regenerated = service.assessment({ forcePlan: true });
+    assert.notEqual(regenerated.plan.generatedAt, initialGeneratedAt);
+
+    const reloaded = service.assessment();
+    assert.equal(reloaded.plan.generatedAt, regenerated.plan.generatedAt);
+    assert.equal(reloaded.plan.reused, true);
+  });
 });
 
 describe('free practice sessions', () => {

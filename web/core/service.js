@@ -137,6 +137,9 @@ export class AppService {
   assessment({ forcePlan = false } = {}) {
     const snapshot = this.snapshot();
     const result = assess({ snapshot, library: this.library, now: this.now(), forcePlan });
+    if (forcePlan || !result.plan.reused) {
+      this.#persistPlan(result.plan);
+    }
     return { ...result, snapshot: undefined };
   }
 
@@ -149,6 +152,11 @@ export class AppService {
     const snapshot = this.snapshot();
     const plan = planDay({ ...snapshot, __library: this.library }, this.library, { now: this.now(), force });
     // Persist the generated plan so it stays fixed for the rest of the day.
+    this.#persistPlan(plan);
+    return plan;
+  }
+
+  #persistPlan(plan) {
     this.store.update((state) => {
       state.plans[plan.date] = {
         date: plan.date,
@@ -156,12 +164,12 @@ export class AppService {
         demonstratedLevel: plan.demonstratedLevel,
         explanation: plan.explanation,
         buckets: plan.buckets,
+        balance: plan.balance,
         weaknessSummary: plan.weaknessSummary,
         items: plan.items,
       };
       return state;
     });
-    return plan;
   }
 
   todaysTasks() {
