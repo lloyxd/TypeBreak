@@ -275,6 +275,20 @@ describe('IndexedDbStore', () => {
     assert.equal(reopened.getState().attempts.length, 0);
   });
 
+  test('clear waits for pending background writes so stale writes cannot resurrect data', async () => {
+    const store = new IndexedDbStore();
+    await store.init();
+    store.appendAttempt(attempt({ lessonId: 'L1' }));
+    store.appendAttempt(attempt({ lessonId: 'L2' }));
+    // Clear immediately without flushing first.
+    await store.clear();
+    await store.flush();
+
+    const reopened = new IndexedDbStore();
+    await reopened.init();
+    assert.equal(reopened.getState().attempts.length, 0);
+  });
+
   test('writes are serialised, so rapid updates cannot interleave', async () => {
     const store = new IndexedDbStore();
     await store.init();

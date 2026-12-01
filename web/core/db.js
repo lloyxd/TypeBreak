@@ -286,12 +286,21 @@ export class IndexedDbStore {
     if (!this.db) return this.state;
 
     const snapshot = JSON.parse(JSON.stringify(this.state));
-    const tx = this.db.transaction(STORE_STATE, 'readwrite');
-    tx.objectStore(STORE_STATE).put(snapshot, CURRENT_KEY);
-    await new Promise((resolve, reject) => {
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
+    const write = this.pending
+      .catch(() => {})
+      .then(async () => {
+        const tx = this.db.transaction(STORE_STATE, 'readwrite');
+        tx.objectStore(STORE_STATE).put(snapshot, CURRENT_KEY);
+        await new Promise((resolve, reject) => {
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error ?? new Error('Transaction aborted'));
+        });
+      });
+    this.pending = write.catch((error) => {
+      console.error('TypeBreak: failed to replace progress', error);
     });
+    await write;
     return this.state;
   }
 
@@ -300,13 +309,22 @@ export class IndexedDbStore {
     this.state = emptyState({ now: this.now });
     if (!this.db) return this.state;
 
-    const tx = this.db.transaction([STORE_STATE, STORE_BACKUPS], 'readwrite');
-    tx.objectStore(STORE_STATE).clear();
-    tx.objectStore(STORE_BACKUPS).clear();
-    await new Promise((resolve, reject) => {
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
+    const wipe = this.pending
+      .catch(() => {})
+      .then(async () => {
+        const tx = this.db.transaction([STORE_STATE, STORE_BACKUPS], 'readwrite');
+        tx.objectStore(STORE_STATE).clear();
+        tx.objectStore(STORE_BACKUPS).clear();
+        await new Promise((resolve, reject) => {
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error ?? new Error('Transaction aborted'));
+        });
+      });
+    this.pending = wipe.catch((error) => {
+      console.error('TypeBreak: failed to clear progress', error);
     });
+    await wipe;
     return this.state;
   }
 
