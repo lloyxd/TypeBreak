@@ -38,9 +38,9 @@ export function createEffects(container, { reducedMotion = false } = {}) {
   let last = 0;
 
   const resize = () => {
-    const rect = container.getBoundingClientRect();
-    width = Math.max(320, rect.width);
-    height = Math.max(320, rect.height);
+    const rect = container === document.body ? null : container.getBoundingClientRect();
+    width = Math.max(320, rect ? rect.width : window.innerWidth);
+    height = Math.max(320, rect ? rect.height : window.innerHeight);
     dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
@@ -74,14 +74,13 @@ export function createEffects(container, { reducedMotion = false } = {}) {
     start();
   };
 
-  /** Screen position of an element's centre, in container-relative coords. */
+  /** Screen position of an element's centre, in fixed-overlay viewport coords. */
   const centerOf = (el) => {
     if (!el) return null;
     const box = el.getBoundingClientRect();
-    const root = container.getBoundingClientRect();
     return {
-      x: box.left - root.left + box.width / 2,
-      y: box.top - root.top + box.height / 2,
+      x: box.left + box.width / 2,
+      y: box.top + box.height / 2,
       width: box.width,
       height: box.height,
     };
@@ -222,6 +221,7 @@ export function createEffects(container, { reducedMotion = false } = {}) {
 
   const observer = new ResizeObserver(resize);
   observer.observe(container);
+  window.addEventListener('resize', resize);
   resize();
 
   return {
@@ -234,6 +234,7 @@ export function createEffects(container, { reducedMotion = false } = {}) {
     destroy() {
       cancelAnimationFrame(raf);
       observer.disconnect();
+      window.removeEventListener('resize', resize);
       canvas.remove();
       layer.remove();
     },
