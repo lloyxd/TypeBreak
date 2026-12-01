@@ -32,7 +32,6 @@ function buildFreePracticeView(payload, { seconds }) {
     segments: payload.segments,
     stats: { wpm: 0, accuracy: 100, errors: 0, elapsedMs: 0 },
     finished: false,
-    busy: false,
     startedAt: null,
     remainingMs: seconds * 1000,
     timer: null,
@@ -117,24 +116,21 @@ function buildFreePracticeView(payload, { seconds }) {
     if (state.remainingMs <= 0) finishRun();
   }
 
-  async function sendKey(key) {
-    if (state.finished || state.busy) return;
+  function sendKey(key) {
+    if (state.finished) return;
     if (typeof key !== 'string' || key.length !== 1) return;
-    state.busy = true;
     try {
       const before = state.position;
-      const result = await api.press(key);
+      const result = api.press(key);
       if (!state.startedAt) state.startedAt = Date.now();
       state.segments = result.segments;
       state.stats = result.stats;
       state.position = result.progress?.position ?? before;
       paintCharacters([before, state.position]);
       keyboard.paint(state.segments, key, { correct: result.correct });
-      if (result.finished) await finishRun();
+      if (result.finished) finishRun();
     } catch (error) {
       toast(error.message);
-    } finally {
-      state.busy = false;
     }
   }
 
@@ -166,6 +162,8 @@ function buildFreePracticeView(payload, { seconds }) {
     navigate(`/practice?time=${seconds}`);
   }
 
+  let keydownHandled = false;
+
   const onDocumentKeydown = (event) => {
     const tag = event.target?.tagName;
     if (tag === 'INPUT' && event.target !== input) return;
@@ -184,6 +182,10 @@ function buildFreePracticeView(payload, { seconds }) {
     }
     if (event.key.length === 1) {
       event.preventDefault();
+      keydownHandled = true;
+      queueMicrotask(() => {
+        keydownHandled = false;
+      });
       sendKey(event.key);
     }
   };
@@ -197,6 +199,7 @@ function buildFreePracticeView(payload, { seconds }) {
   window.addEventListener('beforeunload', detach, { once: true });
 
   input.addEventListener('beforeinput', (event) => {
+    if (keydownHandled) return;
     if (event.inputType === 'insertText' && event.data && event.data.length === 1) {
       event.preventDefault();
       sendKey(event.data);
