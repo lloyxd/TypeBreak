@@ -9,6 +9,29 @@ const routes = [];
 let notFoundHandler = null;
 let current = null;
 const listeners = new Set();
+const cleanups = new Set();
+
+/**
+ * Register a teardown callback for the currently active route.
+ * Runs before the next route renders, including same-hash navigations,
+ * `replace: true` updates, and `refreshRoute()`.
+ */
+export function onRouteCleanup(fn) {
+  if (typeof fn !== 'function') return () => {};
+  cleanups.add(fn);
+  return () => cleanups.delete(fn);
+}
+
+function runCleanups() {
+  for (const fn of [...cleanups]) {
+    cleanups.delete(fn);
+    try {
+      fn();
+    } catch (error) {
+      console.error(error);
+    }
+  }
+}
 
 /**
  * Register a route.
@@ -65,6 +88,7 @@ function parseHash() {
 let renderToken = 0;
 
 async function resolve() {
+  runCleanups();
   const { pathname, query } = parseHash();
   const token = ++renderToken;
 
