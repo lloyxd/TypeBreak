@@ -75,7 +75,7 @@ export async function practicePage({ query }) {
     return [pageHead('Practice', null), errorBox(error.message)];
   }
 
-  return buildPracticeView(payload, { mode, lessonId, exerciseIndex });
+  return buildPracticeView(payload, { mode, lessonId, exerciseIndex, lessonDetail: lesson });
 }
 
 function buildPracticeView(payload, ctx) {
@@ -675,8 +675,8 @@ function buildSummary(result, ctx, lesson) {
           'button.primary',
           {
             onClick: () => {
-              const index = lessonDetail?.exercises?.findIndex((e) => e.id === result.nextExercise);
-              navigate(`/practice?lesson=${encodeURIComponent(ctx.lessonId)}&mode=${ctx.mode}&ex=${index ?? 0}`);
+              const index = lessonDetail?.exercises?.findIndex((e) => e.id === result.nextExercise) ?? -1;
+              navigate(`/practice?lesson=${encodeURIComponent(ctx.lessonId)}&mode=${ctx.mode}&ex=${Math.max(0, index)}`);
             },
           },
           'Next exercise',
