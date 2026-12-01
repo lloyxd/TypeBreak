@@ -116,6 +116,7 @@ export function createOnscreenKeyboard() {
       flashWrong(pressed);
       return;
     }
+    clearWrong();
     const key = resolveKey(pressed);
     const el = key ? keyEls.get(key) : null;
     if (el) {

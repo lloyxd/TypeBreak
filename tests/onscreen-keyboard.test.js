@@ -181,4 +181,21 @@ describe('on-screen keyboard wrong-key flash feedback', () => {
       assert.equal(keyN.classList.contains('pressed'), false);
     });
   });
+
+  test('clears the red wrong-key flash immediately when a subsequent correct key is typed', async () => {
+    await withFakeDom(() => {
+      const kb = createOnscreenKeyboard();
+      const board = kb.wrap.children[0];
+      const segments = [{ state: 'current', text: 'o' }];
+
+      kb.paint(segments, 'x', { correct: false });
+      assert.equal(board.classList.contains('is-wrong'), true);
+      assert.equal(findKey(board, 'x').classList.contains('wrong'), true);
+
+      kb.paint([{ state: 'current', text: 'p' }], 'o', { correct: true });
+      assert.equal(board.classList.contains('is-wrong'), false);
+      assert.equal(findKey(board, 'x').classList.contains('wrong'), false);
+      assert.equal(findKey(board, 'o').classList.contains('pressed'), true);
+    });
+  });
 });
