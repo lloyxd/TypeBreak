@@ -581,8 +581,8 @@ function buildPracticeView(payload, ctx) {
   paintCombo();
   state.timer = setInterval(tickTimer, 250);
 
-  // Focus the hidden input so the page is immediately typeable.
-  queueMicrotask(() => input.focus());
+  // Focus the hidden input after the router mounts the view into the DOM.
+  requestAnimationFrame(() => input.focus());
 
   const focusNote = h(
     'p.faint',
