@@ -11,7 +11,7 @@
 
 import { h, mount, clear } from '../dom.js';
 import { client as api } from '../client.js';
-import { navigate } from '../router.js';
+import { navigate, onRouteCleanup } from '../router.js';
 import { pageHead, errorBox, toast } from './shared.js';
 import { ComboTracker } from '../ui/effects.js';
 import { getEffects } from '../app.js';
@@ -518,10 +518,11 @@ function buildPracticeView(payload, ctx) {
   // consuming keystrokes on every other page.
   const detach = () => {
     document.removeEventListener('keydown', onDocumentKeydown);
+    window.removeEventListener('beforeunload', detach);
     clearInterval(state.timer);
     clearPrompt();
   };
-  window.addEventListener('hashchange', detach, { once: true });
+  onRouteCleanup(detach);
   window.addEventListener('beforeunload', detach, { once: true });
 
   // Mobile / IME path: `beforeinput` fires where keydown may not.
