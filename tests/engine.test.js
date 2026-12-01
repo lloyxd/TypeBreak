@@ -211,6 +211,21 @@ describe('error attribution', () => {
     assert.equal(fingerStats.LRING.wrong, 0);
   });
 
+  test('strict mode still attributes mistyped positions as wrong after retry', () => {
+    const { s } = session('ffss', { mode: 'strict' });
+    s.press('f');
+    s.press('x'); // wrong at position 1 (f), caret stays put
+    s.press('f'); // retry succeeds
+    s.press('s');
+    s.press('s');
+    const { fingerStats, movementStats } = s.attributeTargets();
+    assert.equal(fingerStats.LINDEX.correct, 1);
+    assert.equal(fingerStats.LINDEX.wrong, 1);
+    assert.equal(fingerStats.LRING.correct, 2);
+    assert.equal(fingerStats.LRING.wrong, 0);
+    assert.equal(movementStats.home.wrong, 1);
+  });
+
   test('a fully correct session reports fullyCorrect', () => {
     const { s, type } = session('ff');
     type('f');

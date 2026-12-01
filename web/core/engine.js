@@ -104,6 +104,8 @@ export class TypingSession {
     this.position = 0;
     /** Per-position state: null = untouched, true = correct, false = wrong. */
     this.results = new Array(text.length).fill(null);
+    /** Tracks whether a position was ever mistyped (including strict-mode retries). */
+    this.hadError = new Array(text.length).fill(false);
     /** What the user actually pressed at each position (for review). */
     this.typed = new Array(text.length).fill(null);
 
@@ -181,6 +183,7 @@ export class TypingSession {
       this.position += 1;
     } else {
       this.errors += 1;
+      this.hadError[this.position] = true;
       this.recordError(expected);
       const modeConf = SESSION_MODES[this.mode];
       if (modeConf.allowAdvanceOnError) {
@@ -293,8 +296,8 @@ export class TypingSession {
     for (let i = 0; i < this.text.length; i += 1) {
       const info = describeChar(this.text[i]);
       const outcome = this.results[i];
-      if (outcome === null) continue;
-      const field = outcome ? 'correct' : 'wrong';
+      if (outcome === null && !this.hadError[i]) continue;
+      const field = outcome === true && !this.hadError[i] ? 'correct' : 'wrong';
       bump(fingerStats, info.finger, field);
       bump(movementStats, info.movement, field);
     }
