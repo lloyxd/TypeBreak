@@ -244,7 +244,7 @@ export async function lessonPage({ params }) {
     lesson.exercises.map((exercise, index) =>
       h(
         'div',
-        { style: { display: 'flex', gap: '14px', alignItems: 'center', padding: '13px 16px', borderBottom: index < lesson.exercises.length - 1 ? '1px solid var(--border)' : 'none' } },
+        { style: { display: 'flex', gap: '14px', alignItems: 'center', padding: '13px 16px', borderBottom: index < lesson.exercises.length - 1 ? '1px solid var(--edge)' : 'none' } },
         h('div.lesson-index', { style: { width: '26px' } }, String(index + 1)),
         h('div.mono', { style: { flex: '1', fontSize: '13px', color: 'var(--text-dim)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, exercise.text),
         h('button', {

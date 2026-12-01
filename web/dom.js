@@ -215,7 +215,7 @@ export function lineChart({ series, labels, yLabel, yMin = null, yMax = null, he
   const grid = Array.from({ length: gridLines + 1 }, (_, i) => {
     const value = min + (span * i) / gridLines;
     const yy = y(value);
-    return `<line x1="${padL}" y1="${yy}" x2="${width - padR}" y2="${yy}" stroke="var(--border)" stroke-width="1" />
+    return `<line x1="${padL}" y1="${yy}" x2="${width - padR}" y2="${yy}" stroke="var(--edge)" stroke-width="1" />
       <text x="${padL - 6}" y="${yy + 3.5}" text-anchor="end" font-size="9" fill="var(--text-faint)">${Math.round(value)}</text>`;
   }).join('');
 

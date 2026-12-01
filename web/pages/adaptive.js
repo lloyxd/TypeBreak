@@ -99,7 +99,7 @@ export async function adaptivePage() {
           alignItems: 'center',
           gap: '10px',
           padding: '5px 0',
-          borderBottom: '1px solid var(--border)',
+          borderBottom: '1px solid var(--edge)',
           fontSize: '12.5px',
         },
       },
@@ -117,7 +117,7 @@ export async function adaptivePage() {
   const planCard = h(
     'div.card',
     { style: { padding: 0, overflow: 'hidden' } },
-    h('div', { style: { padding: '16px 16px 12px', borderBottom: '1px solid var(--border)' } },
+    h('div', { style: { padding: '16px 16px 12px', borderBottom: '1px solid var(--edge)' } },
       h('h2', { style: { margin: 0 } }, "Today's selected lessons"),
       h('p.faint', { style: { fontSize: '11.5px', margin: '2px 0 0' } },
         'Every lesson below is selected from the preset library — none are generated.'),
@@ -125,7 +125,7 @@ export async function adaptivePage() {
     data.plan.items.map((item) =>
       h(
         'div',
-        { style: { padding: '14px 16px', borderBottom: '1px solid var(--border)' } },
+        { style: { padding: '14px 16px', borderBottom: '1px solid var(--edge)' } },
         h('div', { style: { display: 'flex', justifyContent: 'space-between', gap: '12px', alignItems: 'flex-start' } },
           h('div', null,
             h('div', { style: { display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '3px' } },
