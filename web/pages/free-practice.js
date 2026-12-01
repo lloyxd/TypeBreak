@@ -9,7 +9,7 @@
 
 import { h, clear } from '../dom.js';
 import { client as api } from '../client.js';
-import { navigate } from '../router.js';
+import { navigate, onRouteCleanup } from '../router.js';
 import { toast } from './shared.js';
 import { generatePracticeText, parsePracticeSeconds, PRACTICE_DURATIONS } from '../core/words.js';
 import { createOnscreenKeyboard } from '../ui/onscreen-keyboard.js';
@@ -193,9 +193,10 @@ function buildFreePracticeView(payload, { seconds }) {
   document.addEventListener('keydown', onDocumentKeydown);
   const detach = () => {
     document.removeEventListener('keydown', onDocumentKeydown);
+    window.removeEventListener('beforeunload', detach);
     clearInterval(state.timer);
   };
-  window.addEventListener('hashchange', detach, { once: true });
+  onRouteCleanup(detach);
   window.addEventListener('beforeunload', detach, { once: true });
 
   input.addEventListener('beforeinput', (event) => {
