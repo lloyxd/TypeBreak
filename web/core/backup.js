@@ -361,6 +361,10 @@ export function serialiseExport(payload) {
  * Kept separate from the `File` API so it can be unit-tested with a string.
  */
 export function parseImport(text, { library = null } = {}) {
+  if (typeof text === 'string' && text.length > MAX_IMPORT_BYTES) {
+    return { ok: false, errors: ['The file is too large to be a progress backup.'], warnings: [], data: null };
+  }
+
   let parsed;
   try {
     parsed = JSON.parse(text);
@@ -371,10 +375,6 @@ export function parseImport(text, { library = null } = {}) {
       warnings: [],
       data: null,
     };
-  }
-
-  if (typeof text === 'string' && text.length > MAX_IMPORT_BYTES) {
-    return { ok: false, errors: ['The file is too large to be a progress backup.'], warnings: [], data: null };
   }
 
   return validateExport(parsed, { library });
