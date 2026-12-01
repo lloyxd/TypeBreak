@@ -447,21 +447,6 @@ function buildPracticeView(payload, ctx) {
     }
   }
 
-  input.addEventListener('keydown', (event) => {
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
-    if (state.prompt?.visible && (event.key === 'Tab' || event.key === ' ')) {
-      event.preventDefault();
-      handleKey(event.key);
-      return;
-    }
-    if (event.key === 'Tab' || event.key === 'Escape') return;
-    // Prevent the browser from doing anything with printable keys except
-    // delivering them to us; `beforeinput` below is the single source.
-    if (event.key.length === 1) event.preventDefault();
-    handleKey(event.key);
-    if (event.key === 'Backspace') event.preventDefault();
-  });
-
   /**
    * Document-level handler.
    *
