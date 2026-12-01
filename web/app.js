@@ -144,7 +144,16 @@ async function boot() {
 let lastKey = null;
 let lastKeyAt = 0;
 document.addEventListener('keydown', (event) => {
-  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
+  if (
+    event.target instanceof HTMLInputElement ||
+    event.target instanceof HTMLTextAreaElement ||
+    event.target instanceof HTMLSelectElement ||
+    event.target?.isContentEditable
+  ) {
+    return;
+  }
+  const activePath = currentPath().split('?')[0] || '/';
+  if (activePath === '/practice') return;
   if (event.ctrlKey || event.metaKey || event.altKey) return;
   const now = Date.now();
   if (lastKey === 'g' && now - lastKeyAt < 700) {
