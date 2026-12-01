@@ -25,7 +25,14 @@ export function h(tag, attrs = null, ...children) {
       if (key === 'class') {
         el.className = `${el.className} ${value}`.trim();
       } else if (key === 'style' && typeof value === 'object') {
-        Object.assign(el.style, value);
+        for (const [prop, propValue] of Object.entries(value)) {
+          if (propValue === null || propValue === undefined) continue;
+          if (prop.startsWith('--') && typeof el.style.setProperty === 'function') {
+            el.style.setProperty(prop, String(propValue));
+          } else {
+            el.style[prop] = propValue;
+          }
+        }
       } else if (key === 'dataset' && typeof value === 'object') {
         Object.assign(el.dataset, value);
       } else if (key.startsWith('on') && typeof value === 'function') {
