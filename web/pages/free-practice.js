@@ -126,6 +126,19 @@ function buildFreePracticeView(payload, { seconds }) {
     if (state.remainingMs <= 0) finishRun();
   }
 
+  function keepCaretVisible() {
+    const active = charSpans[state.position];
+    if (!active) return;
+    const textRect = textEl.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    if (!textRect.height) return;
+    const relativeTop = activeRect.top - textRect.top + textEl.scrollTop;
+    const lineHeight = activeRect.height || 44;
+    if (relativeTop > textEl.scrollTop + textEl.clientHeight - lineHeight * 2) {
+      textEl.scrollTop = Math.max(0, relativeTop - lineHeight);
+    }
+  }
+
   function sendKey(key) {
     if (state.finished) return;
     if (typeof key !== 'string' || key.length !== 1) return;
@@ -137,6 +150,7 @@ function buildFreePracticeView(payload, { seconds }) {
       state.stats = result.stats;
       state.position = result.progress?.position ?? before;
       paintCharacters([before, state.position]);
+      keepCaretVisible();
       keyboard.paint(state.segments, key, { correct: result.correct });
       if (result.finished) finishRun();
     } catch (error) {
