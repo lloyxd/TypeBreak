@@ -50,7 +50,9 @@ const FINGER_SHORT = {
  */
 export async function practicePage({ query }) {
   const lessonId = query.get('lesson');
-  const mode = query.get('mode') === 'strict' ? 'strict' : 'flow';
+  const requestedMode = query.get('mode');
+  const savedMode = api.settings().mode === 'strict' ? 'strict' : 'flow';
+  const mode = requestedMode === 'strict' || requestedMode === 'flow' ? requestedMode : savedMode;
   const exerciseIndex = query.get('ex') ? Number.parseInt(query.get('ex'), 10) : null;
 
   if (!lessonId) {

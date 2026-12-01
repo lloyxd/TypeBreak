@@ -139,7 +139,7 @@ export async function adaptivePage() {
             ),
           ),
           h('button', {
-            onClick: () => navigate(`/practice?lesson=${encodeURIComponent(item.lessonId)}&mode=flow`),
+            onClick: () => navigate(`/practice?lesson=${encodeURIComponent(item.lessonId)}`),
           }, 'Start'),
         ),
       ),
