@@ -359,6 +359,8 @@ function buildPracticeView(payload, ctx) {
 
   function restart() {
     return (async () => {
+      clearPrompt();
+      clearInterval(state.timer);
       try {
         await api.cancel();
       } catch {
@@ -376,12 +378,16 @@ function buildPracticeView(payload, ctx) {
       state.stats = { wpm: 0, accuracy: 100, errors: 0, elapsedMs: 0, completion: 0 };
       state.startedAt = null;
       state.finished = false;
+      comboTracker.reset();
       input.value = '';
+      hudValues.time.textContent = '0:00';
       clear(summaryHost);
       paintText();
       paintHint();
       paintKeyboard();
       syncHud();
+      paintCombo();
+      state.timer = setInterval(tickTimer, 250);
       input.focus();
       toast('Exercise restarted');
     })();
