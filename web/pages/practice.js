@@ -87,7 +87,6 @@ function buildPracticeView(payload, ctx) {
     position: 0,
     total: payload.text.length,
     finished: false,
-    busy: false,
     startedAt: null,
     timer: null,
     prompt: null,
@@ -398,12 +397,11 @@ function buildPracticeView(payload, ctx) {
     if (state.startedAt) hudValues.time.textContent = formatClock(Date.now() - state.startedAt);
   }
 
-  /** Send one keystroke and apply the result, with game feedback attached. */
-  async function sendKey(key) {
-    if (state.busy || state.finished) return;
-    state.busy = true;
+  /** Send one keystroke synchronously so fast typing never drops characters. */
+  function sendKey(key) {
+    if (state.finished) return;
     try {
-      const result = await api.press(key);
+      const result = api.press(key);
       if (state.startedAt === null) state.startedAt = Date.now();
 
       const previousPosition = state.position;
@@ -438,12 +436,10 @@ function buildPracticeView(payload, ctx) {
       if (result.finished) {
         state.finished = true;
         clearInterval(state.timer);
-        await complete();
+        complete();
       }
     } catch (error) {
       toast(error.message);
-    } finally {
-      state.busy = false;
     }
   }
 
@@ -491,6 +487,8 @@ function buildPracticeView(payload, ctx) {
     toast('Backspace is disabled during practice — mistakes are part of the record.', 1600);
   }
 
+  let keydownHandled = false;
+
   const onDocumentKeydown = (event) => {
     // Let real form fields (search boxes, settings) behave normally.
     const tag = event.target?.tagName;
@@ -505,6 +503,12 @@ function buildPracticeView(payload, ctx) {
     if (event.key === 'Tab' || event.key === 'F5') return;
     if (event.key.length > 1 && !['Backspace', 'Delete', 'Enter', 'Escape'].includes(event.key)) return;
     event.preventDefault();
+    if (event.key.length === 1) {
+      keydownHandled = true;
+      queueMicrotask(() => {
+        keydownHandled = false;
+      });
+    }
     handleKey(event.key);
   };
 
@@ -522,6 +526,7 @@ function buildPracticeView(payload, ctx) {
 
   // Mobile / IME path: `beforeinput` fires where keydown may not.
   input.addEventListener('beforeinput', (event) => {
+    if (keydownHandled) return;
     if (event.inputType === 'insertText' && event.data && event.data.length === 1) {
       event.preventDefault();
       sendKey(event.data);
