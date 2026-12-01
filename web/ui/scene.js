@@ -137,7 +137,7 @@ export function createScene(container, { reducedMotion = false } = {}) {
     canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     buildGeometry();
-    draw();
+    draw(0);
   };
 
   const drawSky = () => {
@@ -244,7 +244,7 @@ export function createScene(container, { reducedMotion = false } = {}) {
     ctx.globalAlpha = 1;
   };
 
-  function draw() {
+  function draw(dt = 16) {
     if (destroyed) return;
     drawSky();
 
@@ -262,7 +262,7 @@ export function createScene(container, { reducedMotion = false } = {}) {
     ctx.fillStyle = vignette;
     ctx.fillRect(0, 0, width, height);
 
-    drawSnow(last - 0 || 16);
+    drawSnow(dt);
   }
 
   const frame = (time) => {
@@ -270,7 +270,7 @@ export function createScene(container, { reducedMotion = false } = {}) {
     const dt = Math.min(64, time - (last || time));
     last = time;
     elapsed += dt;
-    if (visible) draw();
+    if (visible) draw(dt);
     raf = requestAnimationFrame(frame);
   };
 
