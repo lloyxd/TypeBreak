@@ -15,9 +15,12 @@
  * there is nothing to sync and no data to lose.
  */
 
-const VERSION = 'typebreak-v9';
+const VERSION = 'typebreak-v10';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
+
+/** Static lesson data precached directly into DATA_CACHE. */
+const DATA_ASSETS = ['./data/lessons.json'];
 
 /** Files required to launch offline. Paths are relative to the SW scope. */
 const SHELL_ASSETS = [
@@ -53,24 +56,34 @@ const SHELL_ASSETS = [
   './ui/effects.js',
   './ui/onscreen-keyboard.js',
   './ui/mountain.js',
-  './data/lessons.json',
   './manifest.webmanifest',
 ];
 
-/** Install: precache the shell. A single failure must not abort the whole set. */
+/** Install: precache the shell and lesson data. A single failure must not abort the whole set. */
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) =>
-      // `addAll` fails atomically; add individually so one 404 cannot leave the
-      // app with no offline cache at all.
-      Promise.all(
-        SHELL_ASSETS.map((asset) =>
-          cache.add(new Request(asset, { cache: 'reload' })).catch(() => {
-            /* a missing optional asset should not break installation */
-          }),
+    Promise.all([
+      caches.open(SHELL_CACHE).then((cache) =>
+        // `addAll` fails atomically; add individually so one 404 cannot leave the
+        // app with no offline cache at all.
+        Promise.all(
+          SHELL_ASSETS.map((asset) =>
+            cache.add(new Request(asset, { cache: 'reload' })).catch(() => {
+              /* a missing optional asset should not break installation */
+            }),
+          ),
         ),
       ),
-    ),
+      caches.open(DATA_CACHE).then((cache) =>
+        Promise.all(
+          DATA_ASSETS.map((asset) =>
+            cache.add(new Request(asset, { cache: 'reload' })).catch(() => {
+              /* a missing optional asset should not break installation */
+            }),
+          ),
+        ),
+      ),
+    ]),
   );
 });
 
@@ -150,7 +163,7 @@ async function networkFirst(request) {
 
 async function cacheFirstWithRefresh(request, cacheName) {
   const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
+  const cached = (await cache.match(request)) ?? (await caches.match(request));
 
   if (cached) {
     // Refresh in the background for the next launch.
