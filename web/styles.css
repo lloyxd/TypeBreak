@@ -1729,6 +1729,11 @@ td.num, th.num { text-align: right; }
   overflow-wrap: normal;
 }
 
+.arena-text .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .arena-score {
   display: flex;
   flex-wrap: wrap;

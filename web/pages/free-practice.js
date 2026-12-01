@@ -53,11 +53,22 @@ function buildFreePracticeView(payload, { seconds }) {
     'aria-label': 'Type here',
   });
 
+  const charSpans = [];
+
   function paintText() {
     clear(textEl);
+    charSpans.length = 0;
+    let wordEl = null;
     for (const segment of state.segments) {
       for (const ch of segment.text) {
-        textEl.appendChild(h('span', { class: `ch ${segment.state}` }, ch === ' ' ? '\u00a0' : ch));
+        const span = h('span', { class: `ch ${segment.state}` }, ch === ' ' ? '\u00a0' : ch);
+        charSpans.push(span);
+        if (!wordEl) {
+          wordEl = h('span.word');
+          textEl.appendChild(wordEl);
+        }
+        wordEl.appendChild(span);
+        if (ch === ' ') wordEl = null;
       }
     }
   }
@@ -65,12 +76,11 @@ function buildFreePracticeView(payload, { seconds }) {
   function paintCharacters(indices) {
     const targets = new Set((indices ?? []).filter((i) => i >= 0));
     if (!targets.size) return;
-    const spans = textEl.children;
     let index = 0;
     for (const segment of state.segments) {
       for (const ch of segment.text) {
         if (targets.has(index)) {
-          const span = spans[index];
+          const span = charSpans[index];
           if (span) {
             span.className = `ch ${segment.state}`;
             span.textContent = ch === ' ' ? '\u00a0' : ch;
