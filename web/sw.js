@@ -15,7 +15,7 @@
  * there is nothing to sync and no data to lose.
  */
 
-const VERSION = 'typebreak-v10';
+const VERSION = 'typebreak-v11';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 

@@ -33,7 +33,7 @@ export function reasonList(reasons) {
 
 /** Simple toast. */
 export function toast(message, timeout = 2400) {
-  const existing = document.querySelector('.toast');
+  const existing = document.querySelector('.toast:not(.update-toast)');
   if (existing) existing.remove();
   const el = h('div.toast', { role: 'status' }, message);
   document.body.appendChild(el);
