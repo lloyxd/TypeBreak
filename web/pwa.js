@@ -54,10 +54,12 @@ export function registerServiceWorker() {
   if (document.readyState === 'complete') start();
   else window.addEventListener('load', start, { once: true });
 
-  // Reload once a new worker takes control.
+  // Reload only when an *existing* worker is replaced by a newer one — never
+  // on the very first visit when `clients.claim()` takes control for the first time.
+  const hadController = Boolean(navigator.serviceWorker.controller);
   let reloading = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloading) return;
+    if (!hadController || reloading) return;
     reloading = true;
     window.location.reload();
   });
