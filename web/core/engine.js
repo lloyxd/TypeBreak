@@ -88,7 +88,7 @@ export class TypingSession {
    * @param {string} [params.mode]        'strict' | 'flow'
    * @param {() => number} [params.now]   Injectable clock (ms).
    */
-  constructor({ text, lessonId, exerciseId, mode = 'flow', now = () => Date.now() }) {
+  constructor({ text, lessonId, exerciseId, mode = 'flow', wordResync = false, now = () => Date.now() }) {
     if (typeof text !== 'string' || text.length === 0) {
       throw new Error('TypingSession requires non-empty target text');
     }
@@ -98,6 +98,7 @@ export class TypingSession {
     this.lessonId = lessonId;
     this.exerciseId = exerciseId;
     this.mode = mode;
+    this.wordResync = Boolean(wordResync);
     this.now = now;
 
     /** Index of the next character to type. */
@@ -187,9 +188,39 @@ export class TypingSession {
       this.recordError(expected);
       const modeConf = SESSION_MODES[this.mode];
       if (modeConf.allowAdvanceOnError) {
-        this.results[this.position] = false;
-        this.typed[this.position] = ch;
-        this.position += 1;
+        if (this.wordResync && ch === ' ' && expected !== ' ') {
+          // Resync on spacebar in free practice so a single dropped or extra
+          // letter while typing fast cannot desync every subsequent word.
+          const extraCharSpilledOntoSpace =
+            this.position > 0 && this.text[this.position - 1] === ' ' && this.results[this.position - 1] === false;
+          if (extraCharSpilledOntoSpace) {
+            // Stay at the start of the next word so the user resumes in sync.
+          } else if (this.position > 0 && this.text[this.position - 1] !== ' ') {
+            const nextSpace = this.text.indexOf(' ', this.position);
+            if (nextSpace > this.position) {
+              for (let i = this.position; i < nextSpace; i += 1) {
+                this.results[i] = false;
+                this.hadError[i] = true;
+                this.typed[i] = '';
+              }
+              this.results[nextSpace] = true;
+              this.typed[nextSpace] = ' ';
+              this.position = nextSpace + 1;
+            } else {
+              this.results[this.position] = false;
+              this.typed[this.position] = ch;
+              this.position += 1;
+            }
+          } else {
+            this.results[this.position] = false;
+            this.typed[this.position] = ch;
+            this.position += 1;
+          }
+        } else {
+          this.results[this.position] = false;
+          this.typed[this.position] = ch;
+          this.position += 1;
+        }
       }
       // In strict mode the position stays put so the user retries the same key.
     }

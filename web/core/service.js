@@ -400,6 +400,7 @@ export class AppService {
       lessonId: null,
       exerciseId: null,
       mode,
+      wordResync: true,
       now: () => this.now().getTime(),
     });
 

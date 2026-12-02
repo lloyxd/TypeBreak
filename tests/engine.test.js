@@ -166,6 +166,26 @@ describe('session typing', () => {
   test('an unknown mode is rejected', () => {
     assert.throws(() => new TypingSession({ text: 'a', lessonId: 'L', exerciseId: 'E', mode: 'turbo' }));
   });
+
+  test('wordResync recovers on Space after a dropped letter instead of cascading errors', () => {
+    const s = new TypingSession({ text: 'people into year', lessonId: null, exerciseId: null, mode: 'flow', wordResync: true });
+    // Drop 'o' in "people", then press Space and type "into year" cleanly.
+    for (const ch of 'peple into year') s.press(ch);
+    assert.equal(s.completed, true);
+    // "into year" (9 chars) + "pe" (2 chars) = 11 correct chars, no cascade across later words.
+    assert.equal(s.correctChars, 11);
+    assert.ok(s.stats().accuracy >= 0 && s.stats().accuracy <= 100);
+  });
+
+  test('wordResync absorbs trailing Space after an extra double-tapped letter', () => {
+    const s = new TypingSession({ text: 'people into year', lessonId: null, exerciseId: null, mode: 'flow', wordResync: true });
+    // Extra 'l' in "peoplle", then Space, then "into year" cleanly.
+    for (const ch of 'peoplle into year') s.press(ch);
+    assert.equal(s.completed, true);
+    // "peopl" (5) + "into year" (9) = 14 correct chars.
+    assert.equal(s.correctChars, 14);
+    assert.ok(s.stats().accuracy >= 0 && s.stats().accuracy <= 100);
+  });
 });
 
 describe('error attribution', () => {
