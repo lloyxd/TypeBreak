@@ -137,6 +137,7 @@ export function createOnscreenKeyboard() {
     const next = toggle.getAttribute('aria-checked') !== 'true';
     setKeyboardVisible(next);
     apply(next);
+    toggle.blur?.();
   });
 
   apply(isKeyboardVisible());
