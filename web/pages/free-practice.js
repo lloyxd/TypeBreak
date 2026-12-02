@@ -14,19 +14,20 @@ import { toast } from './shared.js';
 import { generatePracticeText, parsePracticeSeconds, PRACTICE_DURATIONS } from '../core/words.js';
 import { createOnscreenKeyboard } from '../ui/onscreen-keyboard.js';
 
-export async function freePracticePage({ query }) {
+export function freePracticePage({ query, onCleanup = onRouteCleanup }) {
   const seconds = parsePracticeSeconds(query.get('time'));
-  const text = generatePracticeText({ wordCount: 90 });
+  const wordCount = Math.max(90, Math.ceil(seconds * 3.5));
+  const text = generatePracticeText({ wordCount });
   let payload;
   try {
-    payload = await api.startFreeSession({ text, mode: 'flow' });
+    payload = api.startFreeSession({ text, mode: 'flow' });
   } catch (error) {
     return h('p.error-box', { role: 'alert' }, error.message);
   }
-  return buildFreePracticeView(payload, { seconds });
+  return buildFreePracticeView(payload, { seconds, onCleanup });
 }
 
-function buildFreePracticeView(payload, { seconds }) {
+function buildFreePracticeView(payload, { seconds, onCleanup }) {
   const state = {
     payload,
     segments: payload.segments,
@@ -149,7 +150,11 @@ function buildFreePracticeView(payload, { seconds }) {
       state.segments = result.segments;
       state.stats = result.stats;
       state.position = result.progress?.position ?? before;
-      paintCharacters([before, state.position]);
+      const start = Math.min(before, state.position);
+      const end = Math.max(before, state.position);
+      const changed = [];
+      for (let i = start; i <= end; i += 1) changed.push(i);
+      paintCharacters(changed);
       keepCaretVisible();
       keyboard.paint(state.segments, key, { correct: result.correct });
       if (result.finished) finishRun();
@@ -186,9 +191,15 @@ function buildFreePracticeView(payload, { seconds }) {
     navigate(`/practice?time=${seconds}`);
   }
 
-  let keydownHandled = false;
+  let lastKeydownKey = null;
+  let lastKeydownAt = -Infinity;
 
   const onDocumentKeydown = (event) => {
+    if (!textEl.isConnected) {
+      detach();
+      return;
+    }
+    if (event.isComposing || event.keyCode === 229) return;
     const tag = event.target?.tagName;
     if (tag === 'INPUT' && event.target !== input) return;
     if (tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -206,10 +217,8 @@ function buildFreePracticeView(payload, { seconds }) {
     }
     if (event.key.length === 1) {
       event.preventDefault();
-      keydownHandled = true;
-      queueMicrotask(() => {
-        keydownHandled = false;
-      });
+      lastKeydownKey = event.key;
+      lastKeydownAt = performance.now();
       sendKey(event.key);
     }
   };
@@ -220,15 +229,21 @@ function buildFreePracticeView(payload, { seconds }) {
     window.removeEventListener('beforeunload', detach);
     clearInterval(state.timer);
   };
-  onRouteCleanup(detach);
+  onCleanup(detach);
   window.addEventListener('beforeunload', detach, { once: true });
 
   input.addEventListener('beforeinput', (event) => {
-    if (keydownHandled) return;
     if (event.inputType === 'insertText' && event.data && event.data.length === 1) {
+      if (event.data === lastKeydownKey && performance.now() - lastKeydownAt < 50) {
+        event.preventDefault();
+        return;
+      }
       event.preventDefault();
       sendKey(event.data);
     }
+  });
+  input.addEventListener('input', () => {
+    if (input.value) input.value = '';
   });
   input.addEventListener('paste', (event) => {
     event.preventDefault();
