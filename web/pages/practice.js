@@ -48,7 +48,7 @@ const FINGER_SHORT = {
 /**
  * Render the practice screen for a lesson.
  */
-export async function practicePage({ query }) {
+export function practicePage({ query, onCleanup = onRouteCleanup }) {
   const lessonId = query.get('lesson');
   const requestedMode = query.get('mode');
   const savedMode = api.settings().mode === 'strict' ? 'strict' : 'flow';
@@ -56,7 +56,7 @@ export async function practicePage({ query }) {
   const exerciseIndex = query.get('ex') ? Number.parseInt(query.get('ex'), 10) : null;
 
   if (!lessonId) {
-    return freePracticePage({ query });
+    return freePracticePage({ query, onCleanup });
   }
 
   const detail = api.lesson(lessonId);
@@ -71,13 +71,13 @@ export async function practicePage({ query }) {
   let payload;
   try {
     const exercise = exerciseIndex !== null ? lesson.exercises[exerciseIndex] : undefined;
-    payload = await api.startSession({ lessonId, exerciseId: exercise?.id, mode });
+    payload = api.startSession({ lessonId, exerciseId: exercise?.id, mode });
     payload.lessonDetail = lesson;
   } catch (error) {
     return [pageHead('Practice', null), errorBox(error.message)];
   }
 
-  return buildPracticeView(payload, { mode, lessonId, exerciseIndex, lessonDetail: lesson });
+  return buildPracticeView(payload, { mode, lessonId, exerciseIndex, lessonDetail: lesson, onCleanup });
 }
 
 function buildPracticeView(payload, ctx) {
@@ -360,39 +360,37 @@ function buildPracticeView(payload, ctx) {
   }
 
   function restart() {
-    return (async () => {
-      clearPrompt();
-      clearInterval(state.timer);
-      try {
-        await api.cancel();
-      } catch {
-        /* no session is fine */
-      }
-      const fresh = await api.startSession({
-        lessonId: ctx.lessonId,
-        exerciseId: payload.exerciseId,
-        mode: ctx.mode,
-      });
-      state.payload = fresh;
-      state.segments = fresh.segments;
-      state.position = 0;
-      state.total = fresh.text.length;
-      state.stats = { wpm: 0, accuracy: 100, errors: 0, elapsedMs: 0, completion: 0 };
-      state.startedAt = null;
-      state.finished = false;
-      comboTracker.reset();
-      input.value = '';
-      hudValues.time.textContent = '0:00';
-      clear(summaryHost);
-      paintText();
-      paintHint();
-      paintKeyboard();
-      syncHud();
-      paintCombo();
-      state.timer = setInterval(tickTimer, 250);
-      input.focus();
-      toast('Exercise restarted');
-    })();
+    clearPrompt();
+    clearInterval(state.timer);
+    try {
+      api.cancel();
+    } catch {
+      /* no session is fine */
+    }
+    const fresh = api.startSession({
+      lessonId: ctx.lessonId,
+      exerciseId: payload.exerciseId,
+      mode: ctx.mode,
+    });
+    state.payload = fresh;
+    state.segments = fresh.segments;
+    state.position = 0;
+    state.total = fresh.text.length;
+    state.stats = { wpm: 0, accuracy: 100, errors: 0, elapsedMs: 0, completion: 0 };
+    state.startedAt = null;
+    state.finished = false;
+    comboTracker.reset();
+    input.value = '';
+    hudValues.time.textContent = '0:00';
+    clear(summaryHost);
+    paintText();
+    paintHint();
+    paintKeyboard();
+    syncHud();
+    paintCombo();
+    state.timer = setInterval(tickTimer, 250);
+    input.focus();
+    toast('Exercise restarted');
   }
 
   function syncHud() {
@@ -495,9 +493,15 @@ function buildPracticeView(payload, ctx) {
     toast('Backspace is disabled during practice — mistakes are part of the record.', 1600);
   }
 
-  let keydownHandled = false;
+  let lastKeydownKey = null;
+  let lastKeydownAt = -Infinity;
 
   const onDocumentKeydown = (event) => {
+    if (!textEl.isConnected) {
+      detach();
+      return;
+    }
+    if (event.isComposing || event.keyCode === 229) return;
     // Let real form fields (search boxes, settings) behave normally.
     const tag = event.target?.tagName;
     if (tag === 'INPUT' && event.target !== input) return;
@@ -512,10 +516,8 @@ function buildPracticeView(payload, ctx) {
     if (event.key.length > 1 && !['Backspace', 'Delete', 'Enter', 'Escape'].includes(event.key)) return;
     event.preventDefault();
     if (event.key.length === 1) {
-      keydownHandled = true;
-      queueMicrotask(() => {
-        keydownHandled = false;
-      });
+      lastKeydownKey = event.key;
+      lastKeydownAt = performance.now();
     }
     handleKey(event.key);
   };
@@ -530,16 +532,22 @@ function buildPracticeView(payload, ctx) {
     clearInterval(state.timer);
     clearPrompt();
   };
-  onRouteCleanup(detach);
+  (ctx.onCleanup ?? onRouteCleanup)(detach);
   window.addEventListener('beforeunload', detach, { once: true });
 
   // Mobile / IME path: `beforeinput` fires where keydown may not.
   input.addEventListener('beforeinput', (event) => {
-    if (keydownHandled) return;
     if (event.inputType === 'insertText' && event.data && event.data.length === 1) {
+      if (event.data === lastKeydownKey && performance.now() - lastKeydownAt < 50) {
+        event.preventDefault();
+        return;
+      }
       event.preventDefault();
       sendKey(event.data);
     }
+  });
+  input.addEventListener('input', () => {
+    if (input.value) input.value = '';
   });
 
   // Block paste: the drill must be typed.
