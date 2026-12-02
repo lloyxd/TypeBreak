@@ -109,6 +109,22 @@ describe('router cleanup lifecycle', () => {
       await new Promise((r) => setTimeout(r, 10));
       assert.equal(activeListeners, 0);
       assert.equal(cleanupsRun, 4);
+
+      // Overlapping async navigations must immediately clean up the stale render
+      // instead of leaking a second listener onto the page.
+      let asyncActive = 0;
+      route('/async-race', async ({ onCleanup }) => {
+        await new Promise((r) => setTimeout(r, 15));
+        asyncActive += 1;
+        onCleanup(() => {
+          asyncActive -= 1;
+        });
+        return { tag: 'async-race' };
+      });
+      navigate('/async-race');
+      navigate('/async-race');
+      await new Promise((r) => setTimeout(r, 40));
+      assert.equal(asyncActive, 1, 'stale async render must be cleaned up immediately');
     } finally {
       env.restore();
     }

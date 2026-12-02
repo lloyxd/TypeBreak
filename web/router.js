@@ -9,27 +9,46 @@ const routes = [];
 let notFoundHandler = null;
 let current = null;
 const listeners = new Set();
-const cleanups = new Set();
+const cleanupsByToken = new Map();
+let activeCleanupToken = 0;
 
 /**
- * Register a teardown callback for the currently active route.
- * Runs before the next route renders, including same-hash navigations,
- * `replace: true` updates, and `refreshRoute()`.
+ * Register a teardown callback for the currently resolving route.
+ * Runs before the next route renders — and immediately if this async render
+ * was already superseded by a newer navigation.
  */
-export function onRouteCleanup(fn) {
+export function onRouteCleanup(fn, token = activeCleanupToken) {
   if (typeof fn !== 'function') return () => {};
-  cleanups.add(fn);
-  return () => cleanups.delete(fn);
-}
-
-function runCleanups() {
-  for (const fn of [...cleanups]) {
-    cleanups.delete(fn);
+  if (token !== renderToken) {
     try {
       fn();
     } catch (error) {
       console.error(error);
     }
+    return () => {};
+  }
+  if (!cleanupsByToken.has(token)) cleanupsByToken.set(token, new Set());
+  const bucket = cleanupsByToken.get(token);
+  bucket.add(fn);
+  return () => bucket.delete(fn);
+}
+
+function runCleanupsForToken(token) {
+  const bucket = cleanupsByToken.get(token);
+  if (!bucket) return;
+  cleanupsByToken.delete(token);
+  for (const fn of [...bucket]) {
+    try {
+      fn();
+    } catch (error) {
+      console.error(error);
+    }
+  }
+}
+
+function runAllCleanups() {
+  for (const token of [...cleanupsByToken.keys()]) {
+    runCleanupsForToken(token);
   }
 }
 
@@ -88,9 +107,10 @@ function parseHash() {
 let renderToken = 0;
 
 async function resolve() {
-  runCleanups();
+  runAllCleanups();
   const { pathname, query } = parseHash();
   const token = ++renderToken;
+  activeCleanupToken = token;
 
   for (const entry of routes) {
     const match = pathname.match(entry.regex);
@@ -103,9 +123,13 @@ async function resolve() {
     const root = document.getElementById('view');
     root.setAttribute('aria-busy', 'true');
     try {
-      const result = await entry.handler({ params, query, pathname });
-      // A later navigation superseded this render; discard the stale result.
-      if (token !== renderToken) return;
+      const result = await entry.handler({ params, query, pathname, onCleanup: (fn) => onRouteCleanup(fn, token) });
+      // A later navigation superseded this render; tear down any side effects
+      // registered by the stale render and discard its DOM.
+      if (token !== renderToken) {
+        runCleanupsForToken(token);
+        return;
+      }
       // Handlers may return a node or a (possibly nested) array of nodes.
       const nodes = (Array.isArray(result) ? result.flat(Infinity) : [result]).filter(
         (node) => node !== null && node !== undefined && node !== false,
@@ -114,12 +138,15 @@ async function resolve() {
       root.scrollTop = 0;
       window.scrollTo({ top: 0 });
     } catch (error) {
-      if (token !== renderToken) return;
+      if (token !== renderToken) {
+        runCleanupsForToken(token);
+        return;
+      }
       console.error(error);
       const { errorBox } = await import('./pages/shared.js');
       root.replaceChildren(errorBox(error.message ?? 'Something went wrong while loading this page.'));
     } finally {
-      root.removeAttribute('aria-busy');
+      if (token === renderToken) root.removeAttribute('aria-busy');
     }
     return;
   }
@@ -127,6 +154,10 @@ async function resolve() {
   if (notFoundHandler) {
     const root = document.getElementById('view');
     const result = await notFoundHandler();
+    if (token !== renderToken) {
+      runCleanupsForToken(token);
+      return;
+    }
     const nodes = (Array.isArray(result) ? result.flat(Infinity) : [result]).filter(
       (node) => node !== null && node !== undefined && node !== false,
     );
