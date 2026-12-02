@@ -105,6 +105,7 @@ function buildPracticeView(payload, ctx) {
 
   const textEl = h('div.typing-text', { 'aria-label': 'Target text', 'aria-live': 'off' });
   const surface = h('div.typing-surface', { onClick: () => input.focus() }, textEl);
+  const capsWarn = h('div.caps-warning', { role: 'status', hidden: true }, 'Caps Lock is on');
 
   const input = h('input.hidden-input', {
     type: 'text',
@@ -496,11 +497,18 @@ function buildPracticeView(payload, ctx) {
   let lastKeydownKey = null;
   let lastKeydownAt = -Infinity;
 
+  const syncCapsLock = (event) => {
+    if (typeof event.getModifierState === 'function') {
+      capsWarn.hidden = !event.getModifierState('CapsLock');
+    }
+  };
+
   const onDocumentKeydown = (event) => {
     if (!textEl.isConnected) {
       detach();
       return;
     }
+    syncCapsLock(event);
     if (event.isComposing || event.keyCode === 229) return;
     // Let real form fields (search boxes, settings) behave normally.
     const tag = event.target?.tagName;
@@ -523,11 +531,13 @@ function buildPracticeView(payload, ctx) {
   };
 
   document.addEventListener('keydown', onDocumentKeydown);
+  document.addEventListener('keyup', syncCapsLock);
 
   // Detach when this page is replaced, otherwise a stale handler would keep
   // consuming keystrokes on every other page.
   const detach = () => {
     document.removeEventListener('keydown', onDocumentKeydown);
+    document.removeEventListener('keyup', syncCapsLock);
     window.removeEventListener('beforeunload', detach);
     clearInterval(state.timer);
     clearPrompt();
@@ -610,6 +620,7 @@ function buildPracticeView(payload, ctx) {
     'div',
     null,
     head,
+    capsWarn,
     surface,
     input,
     comboMeter,

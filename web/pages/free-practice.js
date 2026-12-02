@@ -42,6 +42,7 @@ function buildFreePracticeView(payload, { seconds, onCleanup }) {
   const textEl = h('div.typing-text.arena-text', { 'aria-label': 'Target text', 'aria-live': 'off' });
   const surface = h('div.typing-surface.arena-surface', { onClick: () => input.focus() }, textEl);
   const liveWpm = h('div.arena-live', null, '');
+  const capsWarn = h('div.caps-warning', { role: 'status', hidden: true }, 'Caps Lock is on');
   const resultHost = h('div.arena-result');
   const keyboard = createOnscreenKeyboard();
 
@@ -194,11 +195,18 @@ function buildFreePracticeView(payload, { seconds, onCleanup }) {
   let lastKeydownKey = null;
   let lastKeydownAt = -Infinity;
 
+  const syncCapsLock = (event) => {
+    if (typeof event.getModifierState === 'function') {
+      capsWarn.hidden = !event.getModifierState('CapsLock');
+    }
+  };
+
   const onDocumentKeydown = (event) => {
     if (!textEl.isConnected) {
       detach();
       return;
     }
+    syncCapsLock(event);
     if (event.isComposing || event.keyCode === 229) return;
     const tag = event.target?.tagName;
     if (tag === 'INPUT' && event.target !== input) return;
@@ -224,8 +232,10 @@ function buildFreePracticeView(payload, { seconds, onCleanup }) {
   };
 
   document.addEventListener('keydown', onDocumentKeydown);
+  document.addEventListener('keyup', syncCapsLock);
   const detach = () => {
     document.removeEventListener('keydown', onDocumentKeydown);
+    document.removeEventListener('keyup', syncCapsLock);
     window.removeEventListener('beforeunload', detach);
     clearInterval(state.timer);
   };
@@ -260,6 +270,7 @@ function buildFreePracticeView(payload, { seconds, onCleanup }) {
     null,
     durationBar,
     liveWpm,
+    capsWarn,
     surface,
     input,
     keyboard.wrap,

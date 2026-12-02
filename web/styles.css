@@ -1709,6 +1709,26 @@ td.num, th.num { text-align: right; }
   letter-spacing: 0.04em;
 }
 
+.caps-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 212, 92, 0.55);
+  background: rgba(255, 212, 92, 0.14);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.caps-warning[hidden] {
+  display: none;
+}
+
 .arena-surface {
   width: min(920px, 100%);
   background: transparent;
