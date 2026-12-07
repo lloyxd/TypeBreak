@@ -53,4 +53,41 @@ export function parsePracticeSeconds(value, fallback = DEFAULT_PRACTICE_SECONDS)
   return PRACTICE_DURATIONS.includes(n) ? n : fallback;
 }
 
+export const COUNTDOWN_WARNING_SECONDS = 10;
+export const COUNTDOWN_URGENT_SECONDS = 5;
+export const COUNTDOWN_CRITICAL_SECONDS = 3;
+
+/**
+ * Derive display state for the timed practice countdown.
+ *
+ * Phases escalate from 10 seconds downward so the UI can drive distinct visual
+ * cues and per-second animations without scattering threshold checks:
+ *   idle     — timer has not started yet
+ *   running  — > 10s remaining
+ *   warning  — 10s..6s remaining
+ *   urgent   — 5s..4s remaining
+ *   critical — 3s..1s remaining
+ *   done     — 0s remaining or run finished
+ */
+export function countdownState({ remainingMs, totalMs, started = false, finished = false }) {
+  const safeTotal = Math.max(1, totalMs ?? 1);
+  const clampedMs = Math.max(0, Math.min(safeTotal, remainingMs ?? 0));
+  const secondsLeft = Math.ceil(clampedMs / 1000);
+  const ratio = clampedMs / safeTotal;
+
+  let phase = 'running';
+  if (finished || secondsLeft <= 0) phase = 'done';
+  else if (!started) phase = 'idle';
+  else if (secondsLeft <= COUNTDOWN_CRITICAL_SECONDS) phase = 'critical';
+  else if (secondsLeft <= COUNTDOWN_URGENT_SECONDS) phase = 'urgent';
+  else if (secondsLeft <= COUNTDOWN_WARNING_SECONDS) phase = 'warning';
+
+  return {
+    secondsLeft,
+    ratio,
+    phase,
+    isFinalTen: started && !finished && secondsLeft > 0 && secondsLeft <= COUNTDOWN_WARNING_SECONDS,
+  };
+}
+
 export { WORDS };

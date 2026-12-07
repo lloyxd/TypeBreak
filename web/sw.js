@@ -15,7 +15,7 @@
  * there is nothing to sync and no data to lose.
  */
 
-const VERSION = 'typebreak-v11';
+const VERSION = 'typebreak-v12';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 
@@ -55,6 +55,7 @@ const SHELL_ASSETS = [
   './ui/scene.js',
   './ui/effects.js',
   './ui/onscreen-keyboard.js',
+  './ui/smooth-caret.js',
   './ui/mountain.js',
   './manifest.webmanifest',
 ];

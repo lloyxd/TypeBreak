@@ -10,6 +10,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { ComboTracker } from '../web/ui/effects.js';
+import { offsetInTrack, createSmoothCaret } from '../web/ui/smooth-caret.js';
 import { buildFixtureLibrary } from './fixtures.js';
 
 describe('ComboTracker', () => {
@@ -115,5 +116,80 @@ describe('mountain layout invariants', () => {
     }
     const total = [...byLevel.values()].reduce((a, b) => a + b, 0);
     assert.equal(total, library.size);
+  });
+});
+
+describe('smooth caret positioning', () => {
+  test('offsetInTrack accumulates offsets across nested elements inside track', () => {
+    const track = { offsetLeft: 0, offsetTop: 0, offsetParent: null };
+    const word = { offsetLeft: 40, offsetTop: 49, offsetParent: track };
+    const span = { offsetLeft: 16, offsetTop: 0, offsetWidth: 17, offsetHeight: 49, offsetParent: word };
+    const box = offsetInTrack(span, track);
+    assert.deepEqual(box, { x: 56, y: 49, width: 17, height: 49 });
+  });
+
+  test('createSmoothCaret positions via translate3d and toggles typing/hidden states', () => {
+    const prevDoc = globalThis.document;
+    const prevComputed = globalThis.getComputedStyle;
+    const makeEl = () => {
+      const classes = new Set();
+      return {
+        style: {},
+        attrs: new Map(),
+        offsetWidth: 2,
+        isConnected: true,
+        classList: {
+          add: (...names) => names.forEach((n) => classes.add(n)),
+          remove: (...names) => names.forEach((n) => classes.delete(n)),
+          contains: (name) => classes.has(name),
+        },
+        set className(val) {
+          classes.clear();
+          for (const part of String(val).split(/\s+/).filter(Boolean)) classes.add(part);
+        },
+        get className() {
+          return [...classes].join(' ');
+        },
+        setAttribute(k, v) {
+          this.attrs.set(k, String(v));
+        },
+        remove() {},
+      };
+    };
+
+    const track = {
+      isConnected: true,
+      children: [],
+      appendChild(child) {
+        this.children.push(child);
+        return child;
+      },
+    };
+
+    globalThis.document = { createElement: () => makeEl() };
+    globalThis.getComputedStyle = () => ({ fontSize: '28px' });
+
+    try {
+      const caret = createSmoothCaret(track);
+      assert.equal(caret.el.classList.contains('is-hidden'), true);
+
+      const span = { offsetLeft: 32, offsetTop: 49, offsetWidth: 16, offsetHeight: 49, offsetParent: track };
+      caret.place(span, { instant: true });
+      assert.equal(caret.el.classList.contains('is-hidden'), false);
+      assert.equal(caret.el.classList.contains('is-typing'), false);
+      assert.equal(caret.el.style.height, '34px');
+      assert.equal(caret.el.style.transform, 'translate3d(31px, 57px, 0)');
+
+      caret.place(span, { after: true });
+      assert.equal(caret.el.classList.contains('is-typing'), true);
+      assert.equal(caret.el.style.transform, 'translate3d(48px, 57px, 0)');
+
+      caret.hide();
+      assert.equal(caret.el.classList.contains('is-hidden'), true);
+      caret.destroy();
+    } finally {
+      globalThis.document = prevDoc;
+      globalThis.getComputedStyle = prevComputed;
+    }
   });
 });

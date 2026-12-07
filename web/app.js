@@ -6,7 +6,7 @@
  * A failure here shows a real message rather than a blank screen.
  */
 
-import { route, setNotFound, startRouter, currentPath } from './router.js';
+import { route, setNotFound, startRouter, currentPath, onNavigate } from './router.js';
 import { h } from './dom.js';
 import { pageHead } from './pages/shared.js';
 import { bootService, storageAvailable, storageError } from './core/context.js';
@@ -24,6 +24,7 @@ import { registerServiceWorker } from './pwa.js';
 const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
 let effects = null;
+let scene = null;
 
 /**
  * The effects layer, created once.
@@ -38,7 +39,16 @@ export function getEffects() {
 
 /* ---------------- navigation ---------------- */
 
+function syncPracticeMode(pathname) {
+  const pathOnly = pathname.split('?')[0] || '/';
+  const isPractice = pathOnly === '/practice';
+  document.body.classList.toggle('is-practice', isPractice);
+  if (!isPractice) document.body.classList.remove('is-typing');
+  scene?.setPaused?.(isPractice);
+}
+
 function paintNav(pathname) {
+  syncPracticeMode(pathname);
   const nav = document.getElementById('nav');
   if (!nav) return;
   for (const link of nav.querySelectorAll('a')) {
@@ -95,7 +105,7 @@ async function boot() {
   }
 
   // Atmosphere first, so it is painted before any panel appears.
-  createScene(document.getElementById('scene'), { reducedMotion });
+  scene = createScene(document.getElementById('scene'), { reducedMotion });
   effects = createEffects(document.body, { reducedMotion });
 
   route('/', dashboardPage);
@@ -112,6 +122,7 @@ async function boot() {
   ]);
 
   paintNav(currentPath());
+  onNavigate(({ pathname }) => paintNav(pathname));
   window.addEventListener('hashchange', () => {
     paintNav(currentPath());
     // Pages read progress at render time; the sidebar should follow.

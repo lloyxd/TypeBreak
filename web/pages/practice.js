@@ -18,6 +18,7 @@ import { getEffects } from '../app.js';
 import { freePracticePage } from './free-practice.js';
 import { decideLessonComplete, nextLessonId, remainingSeconds, PROMPT_DELAY_MS } from '../core/lesson-flow.js';
 import { createOnscreenKeyboard } from '../ui/onscreen-keyboard.js';
+import { createSmoothCaret } from '../ui/smooth-caret.js';
 
 /** Map a character to the finger id, mirroring core/keyboard.js. */
 const FINGER_MAP = (() => {
@@ -104,7 +105,9 @@ function buildPracticeView(payload, ctx) {
   /* ---------- text surface ---------- */
 
   const textEl = h('div.typing-text', { 'aria-label': 'Target text', 'aria-live': 'off' });
-  const surface = h('div.typing-surface', { onClick: () => input.focus() }, textEl);
+  const textTrack = h('div.typing-track', null, textEl);
+  const caret = createSmoothCaret(textTrack);
+  const surface = h('div.typing-surface', { onClick: () => input.focus() }, textTrack);
   const capsWarn = h('div.caps-warning', { role: 'status', hidden: true }, 'Caps Lock is on');
 
   const input = h('input.hidden-input', {
@@ -120,10 +123,22 @@ function buildPracticeView(payload, ctx) {
     clear(textEl);
     for (const segment of state.segments) {
       for (const ch of segment.text) {
-        const cls = `ch ${segment.state}`;
+        const cls = ch === ' ' ? `ch ${segment.state} is-space` : `ch ${segment.state}`;
         textEl.appendChild(h('span', { class: cls }, ch === ' ' ? '\u00a0' : ch));
       }
     }
+  }
+
+  function syncCaret({ instant = false } = {}) {
+    if (state.finished) {
+      caret.hide();
+      return;
+    }
+    const spans = textEl.children;
+    if (!spans.length) return;
+    const after = state.position >= spans.length;
+    const target = spans[Math.min(state.position, spans.length - 1)];
+    caret.place(target, { instant, after });
   }
 
   /**
@@ -144,7 +159,7 @@ function buildPracticeView(payload, ctx) {
         if (targets.has(index)) {
           const span = spans[index];
           if (span) {
-            span.className = `ch ${segment.state}`;
+            span.className = ch === ' ' ? `ch ${segment.state} is-space` : `ch ${segment.state}`;
             span.textContent = ch === ' ' ? '\u00a0' : ch;
             if (segment.state === 'correct') {
               // Re-trigger the pop on repeat hits at the same index.
@@ -385,6 +400,7 @@ function buildPracticeView(payload, ctx) {
     hudValues.time.textContent = '0:00';
     clear(summaryHost);
     paintText();
+    syncCaret({ instant: true });
     paintHint();
     paintKeyboard();
     syncHud();
@@ -431,10 +447,12 @@ function buildPracticeView(payload, ctx) {
       } else {
         const { lost } = comboTracker.miss();
         paintCharacters([previousPosition, state.position]);
+        caret.flashError();
         fx?.wrong(span);
         if (lost >= 10) fx?.pop(`Combo lost ×${lost}`, { tone: 'rose' });
       }
 
+      syncCaret();
       paintHint();
       paintKeyboard(key, result.correct);
       syncHud();
@@ -533,6 +551,9 @@ function buildPracticeView(payload, ctx) {
   document.addEventListener('keydown', onDocumentKeydown);
   document.addEventListener('keyup', syncCapsLock);
 
+  const resizeObserver = new ResizeObserver(() => syncCaret({ instant: true }));
+  resizeObserver.observe(textTrack);
+
   // Detach when this page is replaced, otherwise a stale handler would keep
   // consuming keystrokes on every other page.
   const detach = () => {
@@ -541,6 +562,8 @@ function buildPracticeView(payload, ctx) {
     window.removeEventListener('beforeunload', detach);
     clearInterval(state.timer);
     clearPrompt();
+    resizeObserver.disconnect();
+    caret.destroy();
   };
   (ctx.onCleanup ?? onRouteCleanup)(detach);
   window.addEventListener('beforeunload', detach, { once: true });
@@ -608,7 +631,11 @@ function buildPracticeView(payload, ctx) {
   state.timer = setInterval(tickTimer, 250);
 
   // Focus the hidden input after the router mounts the view into the DOM.
-  requestAnimationFrame(() => input.focus());
+  requestAnimationFrame(() => {
+    if (!textEl.isConnected) return;
+    syncCaret({ instant: true });
+    input.focus();
+  });
 
   const focusNote = h(
     'p.faint',

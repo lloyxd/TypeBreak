@@ -114,6 +114,7 @@ export function createScene(container, { reducedMotion = false } = {}) {
   let last = 0;
   let elapsed = 0;
   let visible = true;
+  let paused = false;
   let destroyed = false;
 
   const buildGeometry = () => {
@@ -266,7 +267,10 @@ export function createScene(container, { reducedMotion = false } = {}) {
   }
 
   const frame = (time) => {
-    if (destroyed) return;
+    if (destroyed || paused) {
+      raf = 0;
+      return;
+    }
     const dt = Math.min(64, time - (last || time));
     last = time;
     elapsed += dt;
@@ -275,12 +279,26 @@ export function createScene(container, { reducedMotion = false } = {}) {
   };
 
   const start = () => {
+    if (destroyed || paused) return;
     if (reducedMotion) {
       draw();
       return;
     }
     cancelAnimationFrame(raf);
+    last = 0;
     raf = requestAnimationFrame(frame);
+  };
+
+  const setPaused = (next) => {
+    const want = Boolean(next);
+    if (paused === want) return;
+    paused = want;
+    if (paused) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    } else {
+      start();
+    }
   };
 
   const onVisibility = () => {
@@ -296,6 +314,7 @@ export function createScene(container, { reducedMotion = false } = {}) {
   start();
 
   return {
+    setPaused,
     destroy() {
       destroyed = true;
       cancelAnimationFrame(raf);
