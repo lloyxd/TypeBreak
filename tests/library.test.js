@@ -177,6 +177,22 @@ describe('real library completeness', () => {
     const categoryTotal = facets.categories.reduce((n, c) => n + c.count, 0);
     assert.equal(categoryTotal, library.size, 'every lesson must belong to exactly one category');
   });
+
+  test('every lesson has at least 6 distinct exercises to prevent rote memorisation', async () => {
+    library ??= await loadRealLibrary();
+    for (const lesson of library.all()) {
+      assert.ok(
+        lesson.exercises.length >= 6,
+        `${lesson.id} should have at least 6 exercises, got ${lesson.exercises.length}`,
+      );
+      const uniqueTexts = new Set(lesson.exercises.map((e) => e.text));
+      assert.equal(
+        uniqueTexts.size,
+        lesson.exercises.length,
+        `${lesson.id} contains duplicate exercise text`,
+      );
+    }
+  });
 });
 
 describe('library queries', () => {

@@ -88,23 +88,57 @@ function weightMap(keys, targetKeys) {
   return Object.fromEntries(keys.map((k) => [k, targets.has(k) ? 3 : 1]));
 }
 
-function makeExercises(lessonId, keys, opts, count = 3, targetKeys = keys) {
+const EXERCISES_PER_LESSON = 8;
+
+/**
+ * Slight rhythm profiles cycled across a lesson's exercises so each variant
+ * drills the exact same keys/movements with a fresh cadence and chunk length.
+ */
+const RHYTHM_OFFSETS = [
+  { groupsDelta: 0, minDelta: 0, maxDelta: 0 },
+  { groupsDelta: 1, minDelta: 0, maxDelta: -1 },
+  { groupsDelta: -1, minDelta: 1, maxDelta: 1 },
+  { groupsDelta: 1, minDelta: 0, maxDelta: 0 },
+  { groupsDelta: 0, minDelta: 1, maxDelta: 0 },
+  { groupsDelta: 1, minDelta: -1, maxDelta: 0 },
+  { groupsDelta: 0, minDelta: 0, maxDelta: 1 },
+  { groupsDelta: 1, minDelta: 1, maxDelta: 0 },
+];
+
+function variantOpts(base, index) {
+  const r = RHYTHM_OFFSETS[index % RHYTHM_OFFSETS.length];
+  const minGroups = Math.max(3, base.groups[0] + r.groupsDelta);
+  const maxGroups = Math.max(minGroups, base.groups[1] + r.groupsDelta);
+  const minLen = Math.max(2, base.minLen + r.minDelta);
+  const maxLen = Math.max(minLen, base.maxLen + r.maxDelta);
+  return { groups: [minGroups, maxGroups], minLen, maxLen };
+}
+
+function makeExercises(lessonId, keys, opts, count = EXERCISES_PER_LESSON, targetKeys = keys) {
   const rng = mulberry32(hashString(lessonId));
   const weights = weightMap(keys, targetKeys);
   const heavy = [...new Set([...targetKeys, keys[0]])].filter((k) => keys.includes(k));
+  const seen = new Set();
   const out = [];
   for (let i = 0; i < count; i += 1) {
-    let text = makeLine(rng, weights, opts);
-    // Guarantee every targeted key appears at least once per exercise.
-    const missing = heavy.filter((k) => !text.includes(k));
-    if (missing.length && missing.length < text.length) {
-      const chars = text.split('');
-      for (const key of missing) {
-        const at = Math.floor(rng() * chars.length);
-        if (chars[at] !== ' ') chars[at] = key;
+    const vOpts = variantOpts(opts, i);
+    let text = '';
+    for (let attempt = 0; attempt < 24; attempt += 1) {
+      let candidate = makeLine(rng, weights, vOpts);
+      // Guarantee every targeted key appears at least once per exercise.
+      const missing = heavy.filter((k) => !candidate.includes(k));
+      if (missing.length && missing.length < candidate.length) {
+        const chars = candidate.split('');
+        for (const key of missing) {
+          const at = Math.floor(rng() * chars.length);
+          if (chars[at] !== ' ') chars[at] = key;
+        }
+        candidate = chars.join('');
       }
-      text = chars.join('');
+      text = candidate;
+      if (!seen.has(text)) break;
     }
+    seen.add(text);
     out.push({
       id: `${lessonId}-E${i + 1}`,
       text,
@@ -311,7 +345,7 @@ for (const finger of FINGERS) {
       fingers: [finger],
       movements: [movement],
       keys,
-      exercises: makeExercises(id, keys, MOVEMENT_EXERCISE_OPTS[movement], 3, targets),
+      exercises: makeExercises(id, keys, MOVEMENT_EXERCISE_OPTS[movement], EXERCISES_PER_LESSON, targets),
       outcome: OUTCOME_BY_MOVEMENT[movement],
       related: [],
       criteria: criteriaFor(level),
@@ -392,6 +426,10 @@ const SKILL_LESSONS = [
       'flak jade safe lead sank lake hash gala half',
       'else idea also done fire near road said side',
       'hand land send lend held shelf half dash khan',
+      'dusk fork jail make pale rake sake wake yale',
+      'aid did lid rid kid hid bid end and old odd',
+      'isle oak oar own one our out off oil ore oat',
+      'soak soap fold sold hold told wild wind wish',
     ],
     related: ['L-SKILL-ROLL', 'L-SKILL-DIGRAPH'],
   },
@@ -411,6 +449,10 @@ const SKILL_LESSONS = [
       'drew asks adds sass dads lulu kiki juju pool',
       'sold fold gold held weld field shield juiced',
       'jerk kelp self idle older order udder inner',
+      'reed weed deed need seed feed bled fled sled',
+      'loop cool fool tool wool loom room doom boom',
+      'fast last cast past vast east rest west test',
+      'lion loin oil boil coil foil soil toil roil',
     ],
     related: ['L-SKILL-ALTERNATION', 'L-SKILL-DOUBLE'],
   },
@@ -430,6 +472,10 @@ const SKILL_LESSONS = [
       'high thigh thing hung hang bang gong hong hg',
       'gnat hang hinge gh gh hg hg gb nh hb ng gbn',
       'bg nh hb ng gbn gnh gbh hbg gnb nhb hgn bhg',
+      'night light right sight fight might tight bright',
+      'bring thing sting swing wring cling fling sling',
+      'ghj hgf fgh jhg tgh yhg bgh nhg vgh mhg fghj',
+      'tough rough laugh cough enough through thought',
     ],
     related: ['L-SKILL-ALTERNATION', 'L-SKILL-DIGRAPH'],
   },
@@ -449,6 +495,10 @@ const SKILL_LESSONS = [
       'AS DF JK LQ WE UI OP AS DF JK LQ WE UI OP QU',
       'Abe Sue Dora Finn Jose Kate Lena Paul Quinn Wil',
       'Ed If Ox Up Am Be Do Go Hi In Jo Ki La My No',
+      'Ada Eli Fae Gus Ira Jon Kai Leo Mia Ned Ora Pia',
+      'QED FAQ SQL API URL PDF PNG SVG CSS DOM JSX XML',
+      'June July April August Friday Sunday Monday May',
+      'Oak Elm Ash Fir Pine Palm Plum Pear Lime Kiwi',
     ],
     related: ['L-SKILL-ALTERNATION', 'L-SKILL-WORDS'],
   },
@@ -468,6 +518,10 @@ const SKILL_LESSONS = [
       'th th he he in in er er an an re re on on at at',
       'the then there these those other rather either',
       'think thing thank their there they them then th',
+      'in into inner enter trend friend send end hand',
+      'or for more core tore sore store shore order or',
+      're red read real rest area near ear hear dear re',
+      'at hat sat cat rat mat flat that what chat late',
     ],
     related: ['L-SKILL-TRIGRAPH', 'L-SKILL-ROLL'],
   },
@@ -487,6 +541,10 @@ const SKILL_LESSONS = [
       'the and ing ion ent her the and ing ion ent',
       'thing going doing being thank think there their',
       'nation action station mention section question',
+      'enter center winter hunter painter lantern tent',
+      'water later after matter better letter scatter',
+      'where there here sphere mere severe austere ere',
+      'bring ring sing king wing thing spring string',
     ],
     related: ['L-SKILL-DIGRAPH', 'L-SKILL-WORDS'],
   },
@@ -506,6 +564,10 @@ const SKILL_LESSONS = [
       'letter better summer dinner coffee running fill',
       'sheet steel speed sweet greet fleet street need',
       'happen sudden common cotton lesson button middle',
+      'book look took cook good wood hood stood flood',
+      'ball call fall hall tall wall small stall shall',
+      'feel heel keel peel reel keep deep sleep sweep',
+      'miss kiss hiss pass mass grass glass class brass',
     ],
     related: ['L-SKILL-ROLL', 'L-SKILL-DIGRAPH'],
   },
@@ -525,6 +587,10 @@ const SKILL_LESSONS = [
       'are as with his they at be this have from one',
       'had by hot word but what some we can out other',
       'were all there when up use your how said an each',
+      'she which do their time if will way about many',
+      'then them write would like so these her long make',
+      'thing see him two has look more day could go come',
+      'did number sound no most people my over know than',
     ],
     related: ['L-SKILL-DIGRAPH', 'L-SKILL-COORDINATION'],
   },
@@ -544,6 +610,10 @@ const SKILL_LESSONS = [
       '11 22 33 44 55 66 77 88 99 00 12 34 56 78 90',
       'a1 s2 d3 f4 j7 k8 l9 ;0 fa jf dk sl a; 4f 7j',
       '123 456 789 0 12 34 56 78 90 f4 j7 d3 k8 s2',
+      '10 20 30 40 50 60 70 80 90 100 205 309 408 507',
+      '5f 6j 4f 7j 3d 8k 2s 9l 1a 0; 56 47 38 29 10',
+      '2026 1984 3141 2718 1618 4096 8192 1024 512 256',
+      'a12 s23 d34 f45 j67 k78 l89 ;90 f54 j76 d32 k89',
     ],
     related: ['L-SKILL-PUNCTUATION', 'L-SKILL-COORDINATION'],
   },
@@ -563,6 +633,10 @@ const SKILL_LESSONS = [
       'red, blue; green. gold, grey; teal. ash, oil; eel.',
       'ask, said. read; lead. fade, dead; heed. look, jade.',
       'a; s. d, f; j. k, l; a. s, d; f. j, k; l. a, f;',
+      "[a] [s] [d] [f] [j] [k] [l] 'as' 'if' 'do' 'it'",
+      'day/night, sun/moon; sea/sky. east/west, up/down.',
+      "it's fine, we'll see; don't rush, let's keep calm.",
+      'one, two, three; four, five. [six], [seven]; eight.',
     ],
     related: ['L-SKILL-NUMBERS', 'L-SKILL-COORDINATION'],
   },
@@ -582,6 +656,10 @@ const SKILL_LESSONS = [
       'as ask zaq aqs qaz zap lap pal lop pol oil',
       'applaq aqaq zqza qaza asas l;l; p;p; o;o;',
       'quick quiz jazz pizza plaza apple people poppy',
+      'aqua quail quart quilt quote quiet equip pique',
+      'plaza zippy dizzy fuzzy jazzy fizzy crazy lazy',
+      "papa's; opal's; plaza/quay; a/z; q/p; ;/; a'a;",
+      '1a 1q 1z a1 q1 z1 p; ;p /; ;/ op po ap pa zp pz',
     ],
     related: ['L-LPINKY-HOME', 'L-RPINKY-HOME', 'L-SKILL-COORDINATION'],
   },
@@ -601,6 +679,10 @@ const SKILL_LESSONS = [
       'pack my box with five dozen liquor jugs before nine',
       'a calm hand keeps steady rhythm through every line',
       'when the work is even the speed will follow the hand',
+      'bright morning light falls across the quiet wooden desk',
+      'each smooth stroke builds muscle memory without haste',
+      'clean typing flows best when both hands share the load',
+      'small gains every single day add up to lasting skill',
     ],
     related: ['L-SKILL-WORDS', 'L-SKILL-NUMBERS', 'L-SKILL-PUNCTUATION'],
   },

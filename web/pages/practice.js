@@ -16,7 +16,14 @@ import { pageHead, errorBox, toast } from './shared.js';
 import { ComboTracker } from '../ui/effects.js';
 import { getEffects } from '../app.js';
 import { freePracticePage } from './free-practice.js';
-import { decideLessonComplete, nextLessonId, remainingSeconds, PROMPT_DELAY_MS } from '../core/lesson-flow.js';
+import {
+  decideLessonComplete,
+  nextLessonId,
+  remainingSeconds,
+  createLessonRun,
+  pickRandomExercise,
+  PROMPT_DELAY_MS,
+} from '../core/lesson-flow.js';
 import { createOnscreenKeyboard } from '../ui/onscreen-keyboard.js';
 import { createSmoothCaret } from '../ui/smooth-caret.js';
 
@@ -46,6 +53,11 @@ const FINGER_SHORT = {
   RPINKY: 'Right pinky',
 };
 
+/** Active randomized exercise runs per lesson, so stepping/redoing stays varied. */
+const activeRuns = new Map();
+/** Most recent exercise ID per lesson, so a redo or fresh open never repeats it immediately. */
+const lastExerciseByLesson = new Map();
+
 /**
  * Render the practice screen for a lesson.
  */
@@ -54,7 +66,10 @@ export function practicePage({ query, onCleanup = onRouteCleanup }) {
   const requestedMode = query.get('mode');
   const savedMode = api.settings().mode === 'strict' ? 'strict' : 'flow';
   const mode = requestedMode === 'strict' || requestedMode === 'flow' ? requestedMode : savedMode;
-  const exerciseIndex = query.get('ex') ? Number.parseInt(query.get('ex'), 10) : null;
+  const exParam = query.get('ex');
+  const exerciseIndex = exParam !== null ? Number.parseInt(exParam, 10) : null;
+  const stepParam = query.get('step');
+  const requestedStep = stepParam !== null ? Number.parseInt(stepParam, 10) : null;
 
   if (!lessonId) {
     return freePracticePage({ query, onCleanup });
@@ -69,16 +84,50 @@ export function practicePage({ query, onCleanup = onRouteCleanup }) {
   }
 
   const { lesson } = detail;
+  const avoidFirstId = lastExerciseByLesson.get(lessonId) ?? null;
+
+  let run;
+  let stepIndex = 0;
+  if (Number.isInteger(exerciseIndex) && exerciseIndex >= 0 && exerciseIndex < lesson.exercises.length) {
+    // Explicit exercise picked from the lesson detail list: start with it, shuffle the rest.
+    run = createLessonRun(lesson.exercises, { startExerciseId: lesson.exercises[exerciseIndex].id });
+    activeRuns.set(lessonId, run);
+  } else if (
+    Number.isInteger(requestedStep) &&
+    requestedStep >= 0 &&
+    activeRuns.has(lessonId) &&
+    requestedStep < activeRuns.get(lessonId).queue.length
+  ) {
+    run = activeRuns.get(lessonId);
+    stepIndex = requestedStep;
+    run.index = stepIndex;
+  } else {
+    // Fresh open or redo: build a brand-new shuffled combination for this lesson.
+    run = createLessonRun(lesson.exercises, { avoidFirstId });
+    activeRuns.set(lessonId, run);
+  }
+
+  const chosenExerciseId = run.queue[stepIndex] ?? lesson.exercises[0]?.id;
+  if (chosenExerciseId) lastExerciseByLesson.set(lessonId, chosenExerciseId);
+
   let payload;
   try {
-    const exercise = exerciseIndex !== null ? lesson.exercises[exerciseIndex] : undefined;
-    payload = api.startSession({ lessonId, exerciseId: exercise?.id, mode });
+    payload = api.startSession({ lessonId, exerciseId: chosenExerciseId, mode });
     payload.lessonDetail = lesson;
   } catch (error) {
     return [pageHead('Practice', null), errorBox(error.message)];
   }
 
-  return buildPracticeView(payload, { mode, lessonId, exerciseIndex, lessonDetail: lesson, onCleanup });
+  const nextStepIndex = stepIndex + 1 < run.queue.length ? stepIndex + 1 : null;
+  return buildPracticeView(payload, {
+    mode,
+    lessonId,
+    lessonDetail: lesson,
+    run,
+    stepIndex,
+    nextStepIndex,
+    onCleanup,
+  });
 }
 
 function buildPracticeView(payload, ctx) {
@@ -96,7 +145,7 @@ function buildPracticeView(payload, ctx) {
   };
 
   const lesson = payload.lesson;
-  const progressLabel = h('span.pill', null, `Exercise ${payload.exerciseIndex}/${payload.exerciseCount}`);
+  const progressLabel = h('span.pill', null, `Exercise ${ctx.stepIndex + 1}/${ctx.run.queue.length}`);
   const levelPill = h('span.pill.progression', null, `Level ${lesson.level}`);
   const modePill = h('span.pill', null, mode === 'strict' ? 'Strict' : 'Flow');
 
@@ -278,9 +327,8 @@ function buildPracticeView(payload, ctx) {
     'button.ghost',
     {
       onClick: () => {
-        const nextEx = ctx.exerciseIndex === null ? 1 : ctx.exerciseIndex + 1;
-        if (nextEx < lesson.exercises?.length || (payload.lessonDetail && nextEx < payload.lessonDetail.exercises.length)) {
-          navigate(`/practice?lesson=${encodeURIComponent(ctx.lessonId)}&mode=${ctx.mode}&ex=${nextEx}`);
+        if (ctx.nextStepIndex !== null) {
+          navigate(`/practice?lesson=${encodeURIComponent(ctx.lessonId)}&mode=${ctx.mode}&step=${ctx.nextStepIndex}`);
         } else {
           toast('No further exercises in this lesson.');
         }
@@ -307,27 +355,24 @@ function buildPracticeView(payload, ctx) {
 
   function redoLesson() {
     clearPrompt();
-    navigate(`/practice?lesson=${encodeURIComponent(ctx.lessonId)}&mode=${ctx.mode}&ex=0`);
+    navigate(`/practice?lesson=${encodeURIComponent(ctx.lessonId)}&mode=${ctx.mode}`);
   }
 
   function goNext() {
-    const nextExerciseId = state.nextExerciseId;
     clearPrompt();
-    if (nextExerciseId) {
-      const exercises = payload.lessonDetail?.exercises ?? [];
-      const index = exercises.findIndex((exercise) => exercise.id === nextExerciseId);
-      navigate(`/practice?lesson=${encodeURIComponent(ctx.lessonId)}&mode=${ctx.mode}&ex=${Math.max(0, index)}`);
+    if (ctx.nextStepIndex !== null) {
+      navigate(`/practice?lesson=${encodeURIComponent(ctx.lessonId)}&mode=${ctx.mode}&step=${ctx.nextStepIndex}`);
       return;
     }
     const next = nextLessonId(api.lessons(), ctx.lessonId);
-    if (next) navigate(`/practice?lesson=${encodeURIComponent(next)}&mode=${ctx.mode}&ex=0`);
+    if (next) navigate(`/practice?lesson=${encodeURIComponent(next)}&mode=${ctx.mode}`);
     else navigate('/lessons');
   }
 
   function goNextLesson() {
     clearPrompt();
     const next = nextLessonId(api.lessons(), ctx.lessonId);
-    if (next) navigate(`/practice?lesson=${encodeURIComponent(next)}&mode=${ctx.mode}&ex=0`);
+    if (next) navigate(`/practice?lesson=${encodeURIComponent(next)}&mode=${ctx.mode}`);
     else navigate('/lessons');
   }
 
@@ -355,9 +400,8 @@ function buildPracticeView(payload, ctx) {
     state.prompt = { ...(state.prompt ?? {}), startedAt, timer, overlay, visible: true, delay: null };
   }
 
-  function scheduleLessonCompletePrompt(result) {
+  function scheduleLessonCompletePrompt() {
     clearPrompt();
-    state.nextExerciseId = result.nextExercise ?? null;
     const delay = setTimeout(revealLessonCompletePrompt, PROMPT_DELAY_MS);
     state.prompt = { delay, timer: null, overlay: null, visible: false };
   }
@@ -383,11 +427,27 @@ function buildPracticeView(payload, ctx) {
     } catch {
       /* no session is fine */
     }
+    const exercises = ctx.lessonDetail?.exercises ?? [];
+    const seen = ctx.run.queue.slice(0, ctx.stepIndex + 1);
+    const picked = pickRandomExercise(exercises, {
+      excludeIds: seen,
+      avoidId: state.payload.exerciseId,
+    });
+    const nextExerciseId = picked?.id ?? state.payload.exerciseId;
+    if (picked) {
+      const laterIdx = ctx.run.queue.indexOf(picked.id, ctx.stepIndex + 1);
+      if (laterIdx !== -1) {
+        ctx.run.queue[laterIdx] = ctx.run.queue[ctx.stepIndex];
+      }
+      ctx.run.queue[ctx.stepIndex] = picked.id;
+      lastExerciseByLesson.set(ctx.lessonId, picked.id);
+    }
     const fresh = api.startSession({
       lessonId: ctx.lessonId,
-      exerciseId: payload.exerciseId,
+      exerciseId: nextExerciseId,
       mode: ctx.mode,
     });
+    fresh.lessonDetail = ctx.lessonDetail;
     state.payload = fresh;
     state.segments = fresh.segments;
     state.position = 0;
@@ -407,7 +467,7 @@ function buildPracticeView(payload, ctx) {
     paintCombo();
     state.timer = setInterval(tickTimer, 250);
     input.focus();
-    toast('Exercise restarted');
+    toast('New exercise combination loaded');
   }
 
   function syncHud() {
@@ -610,11 +670,11 @@ function buildPracticeView(payload, ctx) {
         fx?.pop(`${metrics.accuracy}% accuracy`, { tone: 'cyan' });
       }
 
-      const summary = buildSummary(result, ctx, lesson);
+      const summary = buildSummary(result, ctx);
       summary.classList.add('summary-enter');
       mount(summaryHost, summary);
 
-      scheduleLessonCompletePrompt(result);
+      scheduleLessonCompletePrompt();
 
       // Let the sidebar and any listener know progress moved.
       window.dispatchEvent(new CustomEvent('typebreak:progress-changed'));
@@ -661,10 +721,9 @@ function buildPracticeView(payload, ctx) {
 }
 
 /** Post-exercise summary with finger-attributed mistakes. */
-function buildSummary(result, ctx, lesson) {
+function buildSummary(result, ctx) {
   const m = result.record.metrics;
   const verdict = result.verdict;
-  const lessonDetail = ctx.lessonDetail;
 
   const cells = [
     ['WPM', String(m.wpm)],
@@ -724,18 +783,25 @@ function buildSummary(result, ctx, lesson) {
   const actions = h(
     'div.btn-row',
     { style: { marginTop: '16px' } },
-    result.nextExercise
+    ctx.nextStepIndex !== null
       ? h(
           'button.primary',
           {
             onClick: () => {
-              const index = lessonDetail?.exercises?.findIndex((e) => e.id === result.nextExercise) ?? -1;
-              navigate(`/practice?lesson=${encodeURIComponent(ctx.lessonId)}&mode=${ctx.mode}&ex=${Math.max(0, index)}`);
+              navigate(`/practice?lesson=${encodeURIComponent(ctx.lessonId)}&mode=${ctx.mode}&step=${ctx.nextStepIndex}`);
             },
           },
           'Next exercise',
         )
-      : null,
+      : h(
+          'button.primary',
+          {
+            onClick: () => {
+              navigate(`/practice?lesson=${encodeURIComponent(ctx.lessonId)}&mode=${ctx.mode}`);
+            },
+          },
+          'Redo with new order',
+        ),
     h('button', { onClick: () => navigate(`/lesson/${encodeURIComponent(ctx.lessonId)}`) }, 'Back to lesson'),
     h('button.ghost', { onClick: () => navigate('/') }, 'Dashboard'),
   );

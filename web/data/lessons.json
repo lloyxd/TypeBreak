@@ -4,7 +4,7 @@
   "note": "Predefined lesson library. Runtime code must only read this file and never generate exercise content.",
   "counts": {
     "lessons": 55,
-    "exercises": 177,
+    "exercises": 440,
     "byCategory": {
       "finger-isolation": 8,
       "movement-variation": 29,
@@ -40,12 +40,37 @@
         },
         {
           "id": "L-LINDEX-HOME-E2",
-          "text": "fasf af fssf adds fsf",
+          "text": "fas saf fss fad sd sfd",
           "focus": "f a"
         },
         {
           "id": "L-LINDEX-HOME-E3",
-          "text": "afaa ffas fsd afda aa",
+          "text": "faa ffasf sdfaf aasa dsa",
+          "focus": "f a"
+        },
+        {
+          "id": "L-LINDEX-HOME-E4",
+          "text": "fdf dda ffa ffsf fdff",
+          "focus": "f a"
+        },
+        {
+          "id": "L-LINDEX-HOME-E5",
+          "text": "faff ffaf ffas dff ffaf dff",
+          "focus": "f a"
+        },
+        {
+          "id": "L-LINDEX-HOME-E6",
+          "text": "sd affa ffsf ffa ddf afds ff",
+          "focus": "f a"
+        },
+        {
+          "id": "L-LINDEX-HOME-E7",
+          "text": "afd afdss fds df ffaa",
+          "focus": "f a"
+        },
+        {
+          "id": "L-LINDEX-HOME-E8",
+          "text": "dfd fdf faf asfs ffaf",
           "focus": "f a"
         }
       ],
@@ -90,12 +115,37 @@
         },
         {
           "id": "L-RINDEX-HOME-E2",
-          "text": "j; jj; l;j jj ;;",
+          "text": "j; jj kl; jj j; klk",
           "focus": "j"
         },
         {
           "id": "L-RINDEX-HOME-E3",
-          "text": "kkjj jkl lj;; ;jl kjl",
+          "text": "jkj lljj ;j;jl kjlj",
+          "focus": "j"
+        },
+        {
+          "id": "L-RINDEX-HOME-E4",
+          "text": ";j kj jkj; ;kjj ;jj llj jll",
+          "focus": "j"
+        },
+        {
+          "id": "L-RINDEX-HOME-E5",
+          "text": "jllj jkjl jkk ;kj ;jl",
+          "focus": "j"
+        },
+        {
+          "id": "L-RINDEX-HOME-E6",
+          "text": "jl jkjj kjjl ljk j;j jjkj",
+          "focus": "j"
+        },
+        {
+          "id": "L-RINDEX-HOME-E7",
+          "text": "jjkk kjj jjk l; ;;jjk ;j;",
+          "focus": "j"
+        },
+        {
+          "id": "L-RINDEX-HOME-E8",
+          "text": "jlj ;lj; jjk j;l ljj jjkj",
           "focus": "j"
         }
       ],
@@ -141,12 +191,37 @@
         },
         {
           "id": "L-LINDEX-DOWN-E2",
-          "text": "zvbz vb zzv vvc bv",
+          "text": "zvb vvb zzv vvc bv vb",
           "focus": "v b"
         },
         {
           "id": "L-LINDEX-DOWN-E3",
-          "text": "bb vz vvb xbz bv",
+          "text": "vzb vvb bzvbv vxzb",
+          "focus": "v b"
+        },
+        {
+          "id": "L-LINDEX-DOWN-E4",
+          "text": "vvb bx vvz bx vvbb vzb",
+          "focus": "v b"
+        },
+        {
+          "id": "L-LINDEX-DOWN-E5",
+          "text": "bvbb bvvb cbbx bbv cvc",
+          "focus": "v b"
+        },
+        {
+          "id": "L-LINDEX-DOWN-E6",
+          "text": "vbxb bvb zbvv bz bvvb",
+          "focus": "v b"
+        },
+        {
+          "id": "L-LINDEX-DOWN-E7",
+          "text": "bbvxb xbvvb vx zvbbv bbvcx bbv",
+          "focus": "v b"
+        },
+        {
+          "id": "L-LINDEX-DOWN-E8",
+          "text": "czcb xcb bbv zxcv xcbz vvb",
           "focus": "v b"
         }
       ],
@@ -191,12 +266,37 @@
         },
         {
           "id": "L-LMIDDLE-HOME-E2",
-          "text": "df aaff ds ads",
+          "text": "df aaf sds ads ds",
           "focus": "d a"
         },
         {
           "id": "L-LMIDDLE-HOME-E3",
-          "text": "sffd ffd ds sdds",
+          "text": "ddffd dsf dds dssad ddad",
+          "focus": "d a"
+        },
+        {
+          "id": "L-LMIDDLE-HOME-E4",
+          "text": "ass dda aa fsad dds",
+          "focus": "d a"
+        },
+        {
+          "id": "L-LMIDDLE-HOME-E5",
+          "text": "dss daas aass dda adf ddf",
+          "focus": "d a"
+        },
+        {
+          "id": "L-LMIDDLE-HOME-E6",
+          "text": "dd sfss dad ddad dfad ddas sdda",
+          "focus": "d a"
+        },
+        {
+          "id": "L-LMIDDLE-HOME-E7",
+          "text": "sds fss dd sd ddsfd fdda",
+          "focus": "d a"
+        },
+        {
+          "id": "L-LMIDDLE-HOME-E8",
+          "text": "dda add fsdd ddaf dsd",
           "focus": "d a"
         }
       ],
@@ -242,12 +342,37 @@
         },
         {
           "id": "L-RINDEX-DOWN-E2",
-          "text": "/nn nm nn mn",
+          "text": "/n nn nn nm ,m",
           "focus": "n m"
         },
         {
           "id": "L-RINDEX-DOWN-E3",
-          "text": "nnm mn,n mmnn mm mmn n,.",
+          "text": "m,m ,n. mnnm",
+          "focus": "n m"
+        },
+        {
+          "id": "L-RINDEX-DOWN-E4",
+          "text": "mmn mn ./,m ./.n /m, ,m",
+          "focus": "n m"
+        },
+        {
+          "id": "L-RINDEX-DOWN-E5",
+          "text": "/mnm mnm mm/ m,m ,n,/",
+          "focus": "n m"
+        },
+        {
+          "id": "L-RINDEX-DOWN-E6",
+          "text": "mnm mmn mm/. mn m./m nn",
+          "focus": "n m"
+        },
+        {
+          "id": "L-RINDEX-DOWN-E7",
+          "text": ",n //n. mm, nm",
+          "focus": "n m"
+        },
+        {
+          "id": "L-RINDEX-DOWN-E8",
+          "text": ".mm //. nnm .mn. nn/",
           "focus": "n m"
         }
       ],
@@ -292,12 +417,37 @@
         },
         {
           "id": "L-RMIDDLE-HOME-E2",
-          "text": ";;lk jkjk jl ;l lk kjl",
+          "text": ";;l ;jk kj lj lkl kkj kkj",
           "focus": "k j"
         },
         {
           "id": "L-RMIDDLE-HOME-E3",
-          "text": "kkj jj kk ;k; ;kjk",
+          "text": "jjkj kk;k ;;kjk ;lkkj",
+          "focus": "k j"
+        },
+        {
+          "id": "L-RMIDDLE-HOME-E4",
+          "text": ";kk k; jlj ;; ;j",
+          "focus": "k j"
+        },
+        {
+          "id": "L-RMIDDLE-HOME-E5",
+          "text": "kjkk kkj ;k; kjkk k;k",
+          "focus": "k j"
+        },
+        {
+          "id": "L-RMIDDLE-HOME-E6",
+          "text": "lk klkk ;kjj jl kk;",
+          "focus": "k j"
+        },
+        {
+          "id": "L-RMIDDLE-HOME-E7",
+          "text": "kj ;l k;k lk jk ;k",
+          "focus": "k j"
+        },
+        {
+          "id": "L-RMIDDLE-HOME-E8",
+          "text": "kkj kkj k;; k;k; kkl lkkj",
           "focus": "k j"
         }
       ],
@@ -342,12 +492,37 @@
         },
         {
           "id": "L-LINDEX-INNER-E2",
-          "text": "gttf ggf bt fbb tbt",
+          "text": "gtt gg gtb gf btt tgg",
           "focus": "t g b f"
         },
         {
           "id": "L-LINDEX-INNER-E3",
-          "text": "ttg gg tg fbt bbtb",
+          "text": "gtg ftgg btb",
+          "focus": "t g b f"
+        },
+        {
+          "id": "L-LINDEX-INNER-E4",
+          "text": "tbtt ggft ggb ftg tggb bb btt",
+          "focus": "t g b f"
+        },
+        {
+          "id": "L-LINDEX-INNER-E5",
+          "text": "bbft gtbt tbgb ggb btbg ttgg",
+          "focus": "t g b f"
+        },
+        {
+          "id": "L-LINDEX-INNER-E6",
+          "text": "tbgt gtgt gbbf gtt tb tbg",
+          "focus": "t g b f"
+        },
+        {
+          "id": "L-LINDEX-INNER-E7",
+          "text": "bt tt tbb bbffg gbgtg",
+          "focus": "t g b f"
+        },
+        {
+          "id": "L-LINDEX-INNER-E8",
+          "text": "ggtt ggtt btb ggf fgbb",
           "focus": "t g b f"
         }
       ],
@@ -393,12 +568,37 @@
         },
         {
           "id": "L-LINDEX-UP-E2",
-          "text": "rtw wttr etr rrtr",
+          "text": "rt wwt rte re rt",
           "focus": "r t"
         },
         {
           "id": "L-LINDEX-UP-E3",
-          "text": "errt wrtr te trrt rtt",
+          "text": "werr ewrt rte",
+          "focus": "r t"
+        },
+        {
+          "id": "L-LINDEX-UP-E4",
+          "text": "rrt rtt wr rrq tt qtrt tte",
+          "focus": "r t"
+        },
+        {
+          "id": "L-LINDEX-UP-E5",
+          "text": "ttre rtte qtr ttwr",
+          "focus": "r t"
+        },
+        {
+          "id": "L-LINDEX-UP-E6",
+          "text": "eett tqrr rt rtqt trwr",
+          "focus": "r t"
+        },
+        {
+          "id": "L-LINDEX-UP-E7",
+          "text": "ttr tq qr rrq",
+          "focus": "r t"
+        },
+        {
+          "id": "L-LINDEX-UP-E8",
+          "text": "wttw wre wrrt wrtr eqe wqet",
           "focus": "r t"
         }
       ],
@@ -444,12 +644,37 @@
         },
         {
           "id": "L-LMIDDLE-DOWN-E2",
-          "text": "cc cc xczx vcc",
+          "text": "cc cc xcz xvc cc",
           "focus": "c"
         },
         {
           "id": "L-LMIDDLE-DOWN-E3",
-          "text": "zc zbxv bccz cczv",
+          "text": "vzb vvbcc bccz bzxbc",
+          "focus": "c"
+        },
+        {
+          "id": "L-LMIDDLE-DOWN-E4",
+          "text": "vc bvxz zxxv ccz bcvc cxc",
+          "focus": "c"
+        },
+        {
+          "id": "L-LMIDDLE-DOWN-E5",
+          "text": "cxb zcc czz ccz",
+          "focus": "c"
+        },
+        {
+          "id": "L-LMIDDLE-DOWN-E6",
+          "text": "xz cb vx bz vzc cc cvcb",
+          "focus": "c"
+        },
+        {
+          "id": "L-LMIDDLE-DOWN-E7",
+          "text": "bvc cz cbx bxxc",
+          "focus": "c"
+        },
+        {
+          "id": "L-LMIDDLE-DOWN-E8",
+          "text": "cbz cxzb ccb czzc bcc",
           "focus": "c"
         }
       ],
@@ -494,12 +719,37 @@
         },
         {
           "id": "L-LRING-HOME-E2",
-          "text": "afaf fssa as fsds fada sd",
+          "text": "afa dfs ss sd sds fad ss",
           "focus": "s a"
         },
         {
           "id": "L-LRING-HOME-E3",
-          "text": "ssdf dsfs ds asd",
+          "text": "fss ffdsf adss sdfs saas",
+          "focus": "s a"
+        },
+        {
+          "id": "L-LRING-HOME-E4",
+          "text": "ss ss ffas ssad sd aas",
+          "focus": "s a"
+        },
+        {
+          "id": "L-LRING-HOME-E5",
+          "text": "afsf dssa fssa safd ssa",
+          "focus": "s a"
+        },
+        {
+          "id": "L-LRING-HOME-E6",
+          "text": "ssds assa df fs ss ssa",
+          "focus": "s a"
+        },
+        {
+          "id": "L-LRING-HOME-E7",
+          "text": "sf ssa dssas asd ass",
+          "focus": "s a"
+        },
+        {
+          "id": "L-LRING-HOME-E8",
+          "text": "sff ssaa sdd sfs ssas",
           "focus": "s a"
         }
       ],
@@ -544,12 +794,37 @@
         },
         {
           "id": "L-RINDEX-INNER-E2",
-          "text": "yhhy yj njy yh hh",
+          "text": "yhh yy hn yy hj hyy",
           "focus": "y h n j"
         },
         {
           "id": "L-RINDEX-INNER-E3",
-          "text": "yhh nhyn hjh yn",
+          "text": "hnnh nhh hjy",
+          "focus": "y h n j"
+        },
+        {
+          "id": "L-RINDEX-INNER-E4",
+          "text": "nhj hnh hj yhny jnhn hnhj njn",
+          "focus": "y h n j"
+        },
+        {
+          "id": "L-RINDEX-INNER-E5",
+          "text": "yyny jjh nhn yhhn",
+          "focus": "y h n j"
+        },
+        {
+          "id": "L-RINDEX-INNER-E6",
+          "text": "hj hyj hhnj hyy yhnn yhn",
+          "focus": "y h n j"
+        },
+        {
+          "id": "L-RINDEX-INNER-E7",
+          "text": "hnhnn ynh hy hyjy yyj nn",
+          "focus": "y h n j"
+        },
+        {
+          "id": "L-RINDEX-INNER-E8",
+          "text": "yyn njyy nynh nyy hjyh",
           "focus": "y h n j"
         }
       ],
@@ -595,12 +870,37 @@
         },
         {
           "id": "L-RINDEX-UP-E2",
-          "text": "yu iou ui uoiu",
+          "text": "yu iou ui uoi ii",
           "focus": "y u"
         },
         {
           "id": "L-RINDEX-UP-E3",
-          "text": "yypo yoiu pu iup yy uuyy",
+          "text": "poo oiu puu",
+          "focus": "y u"
+        },
+        {
+          "id": "L-RINDEX-UP-E4",
+          "text": "yyui uyy upou uo yyup yp",
+          "focus": "y u"
+        },
+        {
+          "id": "L-RINDEX-UP-E5",
+          "text": "iyp ioyu ouyu iiy ypuy uyy",
+          "focus": "y u"
+        },
+        {
+          "id": "L-RINDEX-UP-E6",
+          "text": "uopu uuy ouyi uyy uyou uuy",
+          "focus": "y u"
+        },
+        {
+          "id": "L-RINDEX-UP-E7",
+          "text": "uyupy yp uuyou uuy ou youyp",
+          "focus": "y u"
+        },
+        {
+          "id": "L-RINDEX-UP-E8",
+          "text": "upyp yyu yooy uuy iyyu",
           "focus": "y u"
         }
       ],
@@ -646,12 +946,37 @@
         },
         {
           "id": "L-RMIDDLE-DOWN-E2",
-          "text": "/n /m/m m/,m ,/",
+          "text": "/n /m/ .m/ m, //",
           "focus": ","
         },
         {
           "id": "L-RMIDDLE-DOWN-E3",
-          "text": "nm .m/ ,n n,, ,/ ,.,",
+          "text": "mn.m ,,n,n ,,n",
+          "focus": ","
+        },
+        {
+          "id": "L-RMIDDLE-DOWN-E4",
+          "text": ",., //n, ,.,, ./,n mm n.,n ,m",
+          "focus": ","
+        },
+        {
+          "id": "L-RMIDDLE-DOWN-E5",
+          "text": "mnm, .,. ,/m/ ,,n ,.n/",
+          "focus": ","
+        },
+        {
+          "id": "L-RMIDDLE-DOWN-E6",
+          "text": ".//n m,, nmn, ,n./ m,/ ,/",
+          "focus": ","
+        },
+        {
+          "id": "L-RMIDDLE-DOWN-E7",
+          "text": "m/ /, ,,nn ,m,, n, .m,m,",
+          "focus": ","
+        },
+        {
+          "id": "L-RMIDDLE-DOWN-E8",
+          "text": ",nm ./mm ,m, n,.. ,/,",
           "focus": ","
         }
       ],
@@ -696,12 +1021,37 @@
         },
         {
           "id": "L-RRING-HOME-E2",
-          "text": "kl jll lk kjll ;lj lkjl",
+          "text": "kl jl jl ;k ll ;lj lkj",
           "focus": "l j"
         },
         {
           "id": "L-RRING-HOME-E3",
-          "text": ";l; jjl; lj kk jl",
+          "text": "l;l; jjl;k jkkjj llj kjllj",
+          "focus": "l j"
+        },
+        {
+          "id": "L-RRING-HOME-E4",
+          "text": "ll;l jlj jkkl ;; jl",
+          "focus": "l j"
+        },
+        {
+          "id": "L-RRING-HOME-E5",
+          "text": "kll kll jljj ljl jjl lljj",
+          "focus": "l j"
+        },
+        {
+          "id": "L-RRING-HOME-E6",
+          "text": "ll; llj lj ;jj lj;l ll ;l",
+          "focus": "l j"
+        },
+        {
+          "id": "L-RRING-HOME-E7",
+          "text": "j;; ;jjk kl l;ljj jk llj",
+          "focus": "l j"
+        },
+        {
+          "id": "L-RRING-HOME-E8",
+          "text": "lj;; ljl; ;llj ;;l jkj kjk",
           "focus": "l j"
         }
       ],
@@ -747,12 +1097,37 @@
         },
         {
           "id": "L-LMIDDLE-UP-E2",
-          "text": "eeq qtwe ree qtq",
+          "text": "eeq qtw er ew tq",
           "focus": "e"
         },
         {
           "id": "L-LMIDDLE-UP-E3",
-          "text": "weew wew eerr re",
+          "text": "weewq ewte rre",
+          "focus": "e"
+        },
+        {
+          "id": "L-LMIDDLE-UP-E4",
+          "text": "qw qq trer qrew etee eetq tr",
+          "focus": "e"
+        },
+        {
+          "id": "L-LMIDDLE-UP-E5",
+          "text": "qte req eewt eeq ewe",
+          "focus": "e"
+        },
+        {
+          "id": "L-LMIDDLE-UP-E6",
+          "text": "req wrt rw ew erer ret",
+          "focus": "e"
+        },
+        {
+          "id": "L-LMIDDLE-UP-E7",
+          "text": "etew we eeqe tw",
+          "focus": "e"
+        },
+        {
+          "id": "L-LMIDDLE-UP-E8",
+          "text": "wree wer eeq qteq wqr qee",
           "focus": "e"
         }
       ],
@@ -797,12 +1172,37 @@
         },
         {
           "id": "L-LPINKY-HOME-E2",
-          "text": "dsda ad as sada sa",
+          "text": "dsd aa aas sad as sa",
           "focus": "a"
         },
         {
           "id": "L-LPINKY-HOME-E3",
-          "text": "afd ssa saa ad aa",
+          "text": "dssaa saas daa daad",
+          "focus": "a"
+        },
+        {
+          "id": "L-LPINKY-HOME-E4",
+          "text": "ssf ada dsd dffa adaa",
+          "focus": "a"
+        },
+        {
+          "id": "L-LPINKY-HOME-E5",
+          "text": "ass afsa sada saa",
+          "focus": "a"
+        },
+        {
+          "id": "L-LPINKY-HOME-E6",
+          "text": "fa aasa aass fass aasa aas",
+          "focus": "a"
+        },
+        {
+          "id": "L-LPINKY-HOME-E7",
+          "text": "fasa aafdd aasaa dadas",
+          "focus": "a"
+        },
+        {
+          "id": "L-LPINKY-HOME-E8",
+          "text": "aaf asaa sdsf afda asaa",
           "focus": "a"
         }
       ],
@@ -848,12 +1248,37 @@
         },
         {
           "id": "L-LRING-DOWN-E2",
-          "text": "xxz xc xzcx cx zx bbxb",
+          "text": "xx xx vxz xxc xz bb xbv",
           "focus": "x"
         },
         {
           "id": "L-LRING-DOWN-E3",
-          "text": "cx bcxx xcbv bcx xx xxvb",
+          "text": "xcbc xbxc vzbcx",
+          "focus": "x"
+        },
+        {
+          "id": "L-LRING-DOWN-E4",
+          "text": "xc xv vxzb zv cx",
+          "focus": "x"
+        },
+        {
+          "id": "L-LRING-DOWN-E5",
+          "text": "xxvx cxb xxzc xzz vzzc vbx",
+          "focus": "x"
+        },
+        {
+          "id": "L-LRING-DOWN-E6",
+          "text": "vzx vv xvz cx xzz",
+          "focus": "x"
+        },
+        {
+          "id": "L-LRING-DOWN-E7",
+          "text": "vvx xx cxbb xxzxx xxz",
+          "focus": "x"
+        },
+        {
+          "id": "L-LRING-DOWN-E8",
+          "text": "zzxx cxx xcvx vxx xvc",
           "focus": "x"
         }
       ],
@@ -901,12 +1326,37 @@
         },
         {
           "id": "L-LTHUMB-SPACE-E2",
-          "text": "sflj kjdl skd af fd dfl",
+          "text": "sfl kkj ld kd af fd dfl",
           "focus": "a s d f j k l"
         },
         {
           "id": "L-LTHUMB-SPACE-E3",
-          "text": "dfsj aflf kj adkk",
+          "text": "afsjk flf kjk",
+          "focus": "a s d f j k l"
+        },
+        {
+          "id": "L-LTHUMB-SPACE-E4",
+          "text": "kjaf jja sa lajs kda ssad",
+          "focus": "a s d f j k l"
+        },
+        {
+          "id": "L-LTHUMB-SPACE-E5",
+          "text": "lls akkd jfk slaf dkl",
+          "focus": "a s d f j k l"
+        },
+        {
+          "id": "L-LTHUMB-SPACE-E6",
+          "text": "kjkk ak jjsl dfk aa kdld",
+          "focus": "a s d f j k l"
+        },
+        {
+          "id": "L-LTHUMB-SPACE-E7",
+          "text": "ssadl fdlf dkdl jkk lsd kjl",
+          "focus": "a s d f j k l"
+        },
+        {
+          "id": "L-LTHUMB-SPACE-E8",
+          "text": "kjdd jjs jllk fjk ddaj afjl",
           "focus": "a s d f j k l"
         }
       ],
@@ -948,12 +1398,37 @@
         },
         {
           "id": "L-RMIDDLE-UP-E2",
-          "text": "iio poiu yui uui uoi",
+          "text": "ii upo uu ui uui uo",
           "focus": "i"
         },
         {
           "id": "L-RMIDDLE-UP-E3",
-          "text": "iy ii ppyi puio",
+          "text": "iiy iio pyiop",
+          "focus": "i"
+        },
+        {
+          "id": "L-RMIDDLE-UP-E4",
+          "text": "oy yypy yii oyy ip io ii",
+          "focus": "i"
+        },
+        {
+          "id": "L-RMIDDLE-UP-E5",
+          "text": "uoi iiy upp ioo iiyy iiu",
+          "focus": "i"
+        },
+        {
+          "id": "L-RMIDDLE-UP-E6",
+          "text": "yiiu uyuu ipo oiiy ippo yi",
+          "focus": "i"
+        },
+        {
+          "id": "L-RMIDDLE-UP-E7",
+          "text": "ipiiu ipi yuuyi uii oio",
+          "focus": "i"
+        },
+        {
+          "id": "L-RMIDDLE-UP-E8",
+          "text": "iioy iiyi pii ioou piuu iyip",
           "focus": "i"
         }
       ],
@@ -998,12 +1473,37 @@
         },
         {
           "id": "L-RPINKY-HOME-E2",
-          "text": ";j lj;j ;lkl k;jl lkj; ;;j",
+          "text": ";j lj; ;; kl k;j ;l j;",
           "focus": "; j"
         },
         {
           "id": "L-RPINKY-HOME-E3",
-          "text": "k;kl ;;l ;; ;kl; ;;j",
+          "text": ";j;; ;kl ;;lk ;;jkl",
+          "focus": "; j"
+        },
+        {
+          "id": "L-RPINKY-HOME-E4",
+          "text": ";;j ;ll lj;l ;jj; jk;l ;;l k;;j",
+          "focus": "; j"
+        },
+        {
+          "id": "L-RPINKY-HOME-E5",
+          "text": "lk; ;l; jk; ;k;j ;kkj",
+          "focus": "; j"
+        },
+        {
+          "id": "L-RPINKY-HOME-E6",
+          "text": ";jlk ;kj l; ;kl; k;",
+          "focus": "; j"
+        },
+        {
+          "id": "L-RPINKY-HOME-E7",
+          "text": "llj;; l; ;j k;l;; ll",
+          "focus": "; j"
+        },
+        {
+          "id": "L-RPINKY-HOME-E8",
+          "text": ";kk ;ll kk; kkj; kl; lk; l;j",
           "focus": "; j"
         }
       ],
@@ -1049,12 +1549,37 @@
         },
         {
           "id": "L-RRING-DOWN-E2",
-          "text": ",..n /,/. ./.. ,m.n n,",
+          "text": ",.. ,/ /., /. ,, .n.",
           "focus": "."
         },
         {
           "id": "L-RRING-DOWN-E3",
-          "text": ",m nm nn.m /./ ..,n",
+          "text": "n.,m. m,nn m./ /,.",
+          "focus": "."
+        },
+        {
+          "id": "L-RRING-DOWN-E4",
+          "text": "n.// .,m. n.., .n. //m .n",
+          "focus": "."
+        },
+        {
+          "id": "L-RRING-DOWN-E5",
+          "text": "n,. ..m nm, ,m. ..,/",
+          "focus": "."
+        },
+        {
+          "id": "L-RRING-DOWN-E6",
+          "text": "mnn. ../, ..n. ,.. ..n. .nmn m,",
+          "focus": "."
+        },
+        {
+          "id": "L-RRING-DOWN-E7",
+          "text": ",/./ .. ,m /,",
+          "focus": "."
+        },
+        {
+          "id": "L-RRING-DOWN-E8",
+          "text": "n.mm .n. n.mn ../ ,/nn",
           "focus": "."
         }
       ],
@@ -1102,12 +1627,37 @@
         },
         {
           "id": "L-RTHUMB-SPACE-E2",
-          "text": "df skal jkjd kk",
+          "text": "lf jkd jjk ddk dsd",
           "focus": "a s d f j k l"
         },
         {
           "id": "L-RTHUMB-SPACE-E3",
-          "text": "sf ffaj falf fdk",
+          "text": "lffa kjalf fdka skklk",
+          "focus": "a s d f j k l"
+        },
+        {
+          "id": "L-RTHUMB-SPACE-E4",
+          "text": "ljl sas sjk kklf js dd",
+          "focus": "a s d f j k l"
+        },
+        {
+          "id": "L-RTHUMB-SPACE-E5",
+          "text": "dfa kkaj aal dsl ads",
+          "focus": "a s d f j k l"
+        },
+        {
+          "id": "L-RTHUMB-SPACE-E6",
+          "text": "ak jd lfj klks fdka dkl",
+          "focus": "a s d f j k l"
+        },
+        {
+          "id": "L-RTHUMB-SPACE-E7",
+          "text": "jdal jll sl kll",
+          "focus": "a s d f j k l"
+        },
+        {
+          "id": "L-RTHUMB-SPACE-E8",
+          "text": "jlld sdkk llk jfja afdj sla jkk",
           "focus": "a s d f j k l"
         }
       ],
@@ -1175,6 +1725,26 @@
           "id": "L-SKILL-ALTERNATION-E4",
           "text": "hand land send lend held shelf half dash khan",
           "focus": "a s d f j k l e"
+        },
+        {
+          "id": "L-SKILL-ALTERNATION-E5",
+          "text": "dusk fork jail make pale rake sake wake yale",
+          "focus": "a s d f j k l e"
+        },
+        {
+          "id": "L-SKILL-ALTERNATION-E6",
+          "text": "aid did lid rid kid hid bid end and old odd",
+          "focus": "a s d f j k l e"
+        },
+        {
+          "id": "L-SKILL-ALTERNATION-E7",
+          "text": "isle oak oar own one our out off oil ore oat",
+          "focus": "a s d f j k l e"
+        },
+        {
+          "id": "L-SKILL-ALTERNATION-E8",
+          "text": "soak soap fold sold hold told wild wind wish",
+          "focus": "a s d f j k l e"
         }
       ],
       "outcome": "Keeps one hand idle while the other types, removing same-hand finger tangles.",
@@ -1218,12 +1788,37 @@
         },
         {
           "id": "L-LINDEX-STRETCH-E2",
-          "text": "41 24 255 24",
+          "text": "41 24 25 32 51",
           "focus": "4 5"
         },
         {
           "id": "L-LINDEX-STRETCH-E3",
-          "text": "44 44 122 45 45",
+          "text": "144 1223 5445 5445",
+          "focus": "4 5"
+        },
+        {
+          "id": "L-LINDEX-STRETCH-E4",
+          "text": "55 541 455 35 443 453",
+          "focus": "4 5"
+        },
+        {
+          "id": "L-LINDEX-STRETCH-E5",
+          "text": "454 254 145 554",
+          "focus": "4 5"
+        },
+        {
+          "id": "L-LINDEX-STRETCH-E6",
+          "text": "44 41 515 511 314 324",
+          "focus": "4 5"
+        },
+        {
+          "id": "L-LINDEX-STRETCH-E7",
+          "text": "415 344 441 223",
+          "focus": "4 5"
+        },
+        {
+          "id": "L-LINDEX-STRETCH-E8",
+          "text": "334 455 552 532 424",
           "focus": "4 5"
         }
       ],
@@ -1269,12 +1864,37 @@
         },
         {
           "id": "L-LPINKY-DOWN-E2",
-          "text": "zb bz bz zxz xxzz cxzz",
+          "text": "zb bz bz zxz xxz bc zz",
           "focus": "z"
         },
         {
           "id": "L-LPINKY-DOWN-E3",
-          "text": "zz bxxc zc zv bzv",
+          "text": "zzb xxczz zzvcb vzz",
+          "focus": "z"
+        },
+        {
+          "id": "L-LPINKY-DOWN-E4",
+          "text": "cxxb xvzz czvv zv zcbc",
+          "focus": "z"
+        },
+        {
+          "id": "L-LPINKY-DOWN-E5",
+          "text": "bxc bcb xcz cxb ccbv ccv",
+          "focus": "z"
+        },
+        {
+          "id": "L-LPINKY-DOWN-E6",
+          "text": "ccz zzvb xc zzx vzxz bzcx bxc",
+          "focus": "z"
+        },
+        {
+          "id": "L-LPINKY-DOWN-E7",
+          "text": "zvx cx zzxzz zxxz zz",
+          "focus": "z"
+        },
+        {
+          "id": "L-LPINKY-DOWN-E8",
+          "text": "cxcz zzv vxz zcz czxx",
           "focus": "z"
         }
       ],
@@ -1320,12 +1940,37 @@
         },
         {
           "id": "L-LRING-UP-E2",
-          "text": "twwr wt qw wwt",
+          "text": "tww wwt qw ww qrw",
           "focus": "w"
         },
         {
           "id": "L-LRING-UP-E3",
-          "text": "wwtw ww rwqw qett wqw",
+          "text": "wwqwt wqwtq ttwwq",
+          "focus": "w"
+        },
+        {
+          "id": "L-LRING-UP-E4",
+          "text": "wwqr rw ew rer qw",
+          "focus": "w"
+        },
+        {
+          "id": "L-LRING-UP-E5",
+          "text": "wwqq etqw wwq ewwq",
+          "focus": "w"
+        },
+        {
+          "id": "L-LRING-UP-E6",
+          "text": "wq wt wet wqw wt",
+          "focus": "w"
+        },
+        {
+          "id": "L-LRING-UP-E7",
+          "text": "wwqwr wr et rtqe",
+          "focus": "w"
+        },
+        {
+          "id": "L-LRING-UP-E8",
+          "text": "twt wetw trwe qwqq qqwq erte",
           "focus": "w"
         }
       ],
@@ -1371,12 +2016,37 @@
         },
         {
           "id": "L-RINDEX-STRETCH-E2",
-          "text": "677 066 77 798 698",
+          "text": "67 80 66 79 98 69",
           "focus": "6 7"
         },
         {
           "id": "L-RINDEX-STRETCH-E3",
-          "text": "07 77 06 97 87",
+          "text": "6076 7606 976 7700",
+          "focus": "6 7"
+        },
+        {
+          "id": "L-RINDEX-STRETCH-E4",
+          "text": "87 98 68 686 69 77",
+          "focus": "6 7"
+        },
+        {
+          "id": "L-RINDEX-STRETCH-E5",
+          "text": "768 686 878 076",
+          "focus": "6 7"
+        },
+        {
+          "id": "L-RINDEX-STRETCH-E6",
+          "text": "606 77 67 607 680",
+          "focus": "6 7"
+        },
+        {
+          "id": "L-RINDEX-STRETCH-E7",
+          "text": "66 979 896 9967 6606",
+          "focus": "6 7"
+        },
+        {
+          "id": "L-RINDEX-STRETCH-E8",
+          "text": "779 770 967 660 767",
           "focus": "6 7"
         }
       ],
@@ -1422,12 +2092,37 @@
         },
         {
           "id": "L-RPINKY-DOWN-E2",
-          "text": ",nn/ /mm /n. /n.",
+          "text": ",nn n/ m// .m/ ..",
           "focus": "/"
         },
         {
           "id": "L-RPINKY-DOWN-E3",
-          "text": "//, ,m. .n// n, // nm",
+          "text": "/,/ m.,.n //n //n/n",
+          "focus": "/"
+        },
+        {
+          "id": "L-RPINKY-DOWN-E4",
+          "text": "nn/ .n //,/ ,/ mm/m nnm",
+          "focus": "/"
+        },
+        {
+          "id": "L-RPINKY-DOWN-E5",
+          "text": "n../ nn/ //./ //n. ./., /,n",
+          "focus": "/"
+        },
+        {
+          "id": "L-RPINKY-DOWN-E6",
+          "text": ".m. /n./ ,./ /.. ,/m/ nm/",
+          "focus": "/"
+        },
+        {
+          "id": "L-RPINKY-DOWN-E7",
+          "text": "//,. /n// //,./ m.n",
+          "focus": "/"
+        },
+        {
+          "id": "L-RPINKY-DOWN-E8",
+          "text": "/n/ /nn n/, //m. /m.n",
           "focus": "/"
         }
       ],
@@ -1473,12 +2168,37 @@
         },
         {
           "id": "L-RRING-UP-E2",
-          "text": "ii ouou uuoo uooy",
+          "text": "ii ouo iuu op ooy",
           "focus": "o"
         },
         {
           "id": "L-RRING-UP-E3",
-          "text": "opi oopp uooi uiyp oup",
+          "text": "opip opp uooiu iypo",
+          "focus": "o"
+        },
+        {
+          "id": "L-RRING-UP-E4",
+          "text": "poo uuoi oo op pooy",
+          "focus": "o"
+        },
+        {
+          "id": "L-RRING-UP-E5",
+          "text": "ouii uopu ooy ooy",
+          "focus": "o"
+        },
+        {
+          "id": "L-RRING-UP-E6",
+          "text": "iopi oo uuo ioii ooiu",
+          "focus": "o"
+        },
+        {
+          "id": "L-RRING-UP-E7",
+          "text": "poy ii ooyo oyyo iooyi",
+          "focus": "o"
+        },
+        {
+          "id": "L-RRING-UP-E8",
+          "text": "iooy oyi pop iooy ooip popo ypuo",
           "focus": "o"
         }
       ],
@@ -1554,6 +2274,26 @@
           "id": "L-SKILL-DIGRAPH-E4",
           "text": "think thing thank their there they them then th",
           "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-DIGRAPH-E5",
+          "text": "in into inner enter trend friend send end hand",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-DIGRAPH-E6",
+          "text": "or for more core tore sore store shore order or",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-DIGRAPH-E7",
+          "text": "re red read real rest area near ear hear dear re",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-DIGRAPH-E8",
+          "text": "at hat sat cat rat mat flat that what chat late",
+          "focus": "a s d f g h j k"
         }
       ],
       "outcome": "Types common pairs as one unit, raising speed without dropping accuracy.",
@@ -1620,6 +2360,26 @@
         {
           "id": "L-SKILL-DOUBLE-E4",
           "text": "happen sudden common cotton lesson button middle",
+          "focus": "a s d f l k e o"
+        },
+        {
+          "id": "L-SKILL-DOUBLE-E5",
+          "text": "book look took cook good wood hood stood flood",
+          "focus": "a s d f l k e o"
+        },
+        {
+          "id": "L-SKILL-DOUBLE-E6",
+          "text": "ball call fall hall tall wall small stall shall",
+          "focus": "a s d f l k e o"
+        },
+        {
+          "id": "L-SKILL-DOUBLE-E7",
+          "text": "feel heel keel peel reel keep deep sleep sweep",
+          "focus": "a s d f l k e o"
+        },
+        {
+          "id": "L-SKILL-DOUBLE-E8",
+          "text": "miss kiss hiss pass mass grass glass class brass",
           "focus": "a s d f l k e o"
         }
       ],
@@ -1690,6 +2450,26 @@
           "id": "L-SKILL-ROLL-E4",
           "text": "jerk kelp self idle older order udder inner",
           "focus": "a s d f j k l e"
+        },
+        {
+          "id": "L-SKILL-ROLL-E5",
+          "text": "reed weed deed need seed feed bled fled sled",
+          "focus": "a s d f j k l e"
+        },
+        {
+          "id": "L-SKILL-ROLL-E6",
+          "text": "loop cool fool tool wool loom room doom boom",
+          "focus": "a s d f j k l e"
+        },
+        {
+          "id": "L-SKILL-ROLL-E7",
+          "text": "fast last cast past vast east rest west test",
+          "focus": "a s d f j k l e"
+        },
+        {
+          "id": "L-SKILL-ROLL-E8",
+          "text": "lion loin oil boil coil foil soil toil roil",
+          "focus": "a s d f j k l e"
         }
       ],
       "outcome": "Chains three or four same-hand keys with one flowing motion instead of discrete stabs.",
@@ -1733,12 +2513,37 @@
         },
         {
           "id": "L-LMIDDLE-STRETCH-E2",
-          "text": "133 11 55 353 331",
+          "text": "13 31 25 33 33 33",
           "focus": "3"
         },
         {
           "id": "L-LMIDDLE-STRETCH-E3",
-          "text": "34 33 232 33 33",
+          "text": "343 3423 331 331",
+          "focus": "3"
+        },
+        {
+          "id": "L-LMIDDLE-STRETCH-E4",
+          "text": "233 313 24 331 35 233",
+          "focus": "3"
+        },
+        {
+          "id": "L-LMIDDLE-STRETCH-E5",
+          "text": "332 315 332 433 433",
+          "focus": "3"
+        },
+        {
+          "id": "L-LMIDDLE-STRETCH-E6",
+          "text": "544 334 33 31 343 243",
+          "focus": "3"
+        },
+        {
+          "id": "L-LMIDDLE-STRETCH-E7",
+          "text": "35 33 31 31",
+          "focus": "3"
+        },
+        {
+          "id": "L-LMIDDLE-STRETCH-E8",
+          "text": "331 343 412 133 525",
           "focus": "3"
         }
       ],
@@ -1784,12 +2589,37 @@
         },
         {
           "id": "L-LPINKY-UP-E2",
-          "text": "etwq rtqe rtqq qe",
+          "text": "etw er qee tqq qe",
           "focus": "q"
         },
         {
           "id": "L-LPINKY-UP-E3",
-          "text": "tw tqre ww qtq",
+          "text": "twt qreqw wqtq",
+          "focus": "q"
+        },
+        {
+          "id": "L-LPINKY-UP-E4",
+          "text": "qrt wrw ttrq twq qrq qq",
+          "focus": "q"
+        },
+        {
+          "id": "L-LPINKY-UP-E5",
+          "text": "qre qqe eeqt tqq",
+          "focus": "q"
+        },
+        {
+          "id": "L-LPINKY-UP-E6",
+          "text": "qrq ttqr rteq wtqw qqwr qqwr",
+          "focus": "q"
+        },
+        {
+          "id": "L-LPINKY-UP-E7",
+          "text": "qqww eqr tr erer",
+          "focus": "q"
+        },
+        {
+          "id": "L-LPINKY-UP-E8",
+          "text": "qrt qtq rwtw qeq eqq",
           "focus": "q"
         }
       ],
@@ -1835,12 +2665,37 @@
         },
         {
           "id": "L-RMIDDLE-STRETCH-E2",
-          "text": "987 78 07 08 868",
+          "text": "98 67 60 60 98 88",
           "focus": "8"
         },
         {
           "id": "L-RMIDDLE-STRETCH-E3",
-          "text": "797 78 78 96 797",
+          "text": "970 867 6969 970",
+          "focus": "8"
+        },
+        {
+          "id": "L-RMIDDLE-STRETCH-E4",
+          "text": "966 08 80 987 89",
+          "focus": "8"
+        },
+        {
+          "id": "L-RMIDDLE-STRETCH-E5",
+          "text": "689 988 887 990 866",
+          "focus": "8"
+        },
+        {
+          "id": "L-RMIDDLE-STRETCH-E6",
+          "text": "88 00 807 808 869",
+          "focus": "8"
+        },
+        {
+          "id": "L-RMIDDLE-STRETCH-E7",
+          "text": "8066 0098 68 0886",
+          "focus": "8"
+        },
+        {
+          "id": "L-RMIDDLE-STRETCH-E8",
+          "text": "669 880 698 788 880 990",
           "focus": "8"
         }
       ],
@@ -1886,12 +2741,37 @@
         },
         {
           "id": "L-RPINKY-UP-E2",
-          "text": "iip yuyu yip uiou yppy pio",
+          "text": "iip yuy yyi uu ouu pp pp",
           "focus": "p"
         },
         {
           "id": "L-RPINKY-UP-E3",
-          "text": "iop pu pyop oio pypy",
+          "text": "puiop puo yop oioi ypy",
+          "focus": "p"
+        },
+        {
+          "id": "L-RPINKY-UP-E4",
+          "text": "ui iip py ui pupo ppoy pou",
+          "focus": "p"
+        },
+        {
+          "id": "L-RPINKY-UP-E5",
+          "text": "uppi upy opo iupy ypip ipyp",
+          "focus": "p"
+        },
+        {
+          "id": "L-RPINKY-UP-E6",
+          "text": "ippy ippy op pp py pi",
+          "focus": "p"
+        },
+        {
+          "id": "L-RPINKY-UP-E7",
+          "text": "oppy pp uyp pi yp",
+          "focus": "p"
+        },
+        {
+          "id": "L-RPINKY-UP-E8",
+          "text": "iupi popy iupp ppoo opp iio ppi",
           "focus": "p"
         }
       ],
@@ -1954,6 +2834,26 @@
         {
           "id": "L-SKILL-CROSSOVER-E4",
           "text": "bg nh hb ng gbn gnh gbh hbg gnb nhb hgn bhg",
+          "focus": "f g h j t y b n"
+        },
+        {
+          "id": "L-SKILL-CROSSOVER-E5",
+          "text": "night light right sight fight might tight bright",
+          "focus": "f g h j t y b n"
+        },
+        {
+          "id": "L-SKILL-CROSSOVER-E6",
+          "text": "bring thing sting swing wring cling fling sling",
+          "focus": "f g h j t y b n"
+        },
+        {
+          "id": "L-SKILL-CROSSOVER-E7",
+          "text": "ghj hgf fgh jhg tgh yhg bgh nhg vgh mhg fghj",
+          "focus": "f g h j t y b n"
+        },
+        {
+          "id": "L-SKILL-CROSSOVER-E8",
+          "text": "tough rough laugh cough enough through thought",
           "focus": "f g h j t y b n"
         }
       ],
@@ -2019,6 +2919,26 @@
         {
           "id": "L-SKILL-SHIFT-E4",
           "text": "Ed If Ox Up Am Be Do Go Hi In Jo Ki La My No",
+          "focus": "A S D F J K L Q"
+        },
+        {
+          "id": "L-SKILL-SHIFT-E5",
+          "text": "Ada Eli Fae Gus Ira Jon Kai Leo Mia Ned Ora Pia",
+          "focus": "A S D F J K L Q"
+        },
+        {
+          "id": "L-SKILL-SHIFT-E6",
+          "text": "QED FAQ SQL API URL PDF PNG SVG CSS DOM JSX XML",
+          "focus": "A S D F J K L Q"
+        },
+        {
+          "id": "L-SKILL-SHIFT-E7",
+          "text": "June July April August Friday Sunday Monday May",
+          "focus": "A S D F J K L Q"
+        },
+        {
+          "id": "L-SKILL-SHIFT-E8",
+          "text": "Oak Elm Ash Fir Pine Palm Plum Pear Lime Kiwi",
           "focus": "A S D F J K L Q"
         }
       ],
@@ -2093,6 +3013,26 @@
         {
           "id": "L-SKILL-TRIGRAPH-E4",
           "text": "nation action station mention section question",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-TRIGRAPH-E5",
+          "text": "enter center winter hunter painter lantern tent",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-TRIGRAPH-E6",
+          "text": "water later after matter better letter scatter",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-TRIGRAPH-E7",
+          "text": "where there here sphere mere severe austere ere",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-TRIGRAPH-E8",
+          "text": "bring ring sing king wing thing spring string",
           "focus": "a s d f g h j k"
         }
       ],
@@ -2169,6 +3109,26 @@
           "id": "L-SKILL-WORDS-E4",
           "text": "were all there when up use your how said an each",
           "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-WORDS-E5",
+          "text": "she which do their time if will way about many",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-WORDS-E6",
+          "text": "then them write would like so these her long make",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-WORDS-E7",
+          "text": "thing see him two has look more day could go come",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-WORDS-E8",
+          "text": "did number sound no most people my over know than",
+          "focus": "a s d f g h j k"
         }
       ],
       "outcome": "Types the most common English words without searching for individual letters.",
@@ -2216,12 +3176,37 @@
         },
         {
           "id": "L-TRANSITION-LMIDDLE-LINDEX-E2",
-          "text": "rfd rc rr ee fer",
+          "text": "rfd rc rr ee fe fvc",
           "focus": "c d e v f r"
         },
         {
           "id": "L-TRANSITION-LMIDDLE-LINDEX-E3",
-          "text": "de er dde df dvcr cec",
+          "text": "derv dec vfd crec",
+          "focus": "c d e v f r"
+        },
+        {
+          "id": "L-TRANSITION-LMIDDLE-LINDEX-E4",
+          "text": "vv reve ffc ec crf ddfc vvr",
+          "focus": "c d e v f r"
+        },
+        {
+          "id": "L-TRANSITION-LMIDDLE-LINDEX-E5",
+          "text": "evff eve ffd dcdr vrrc cec",
+          "focus": "c d e v f r"
+        },
+        {
+          "id": "L-TRANSITION-LMIDDLE-LINDEX-E6",
+          "text": "evdv fdc rv vve redf fed cd",
+          "focus": "c d e v f r"
+        },
+        {
+          "id": "L-TRANSITION-LMIDDLE-LINDEX-E7",
+          "text": "cvr ced fcrcc dd vrcf",
+          "focus": "c d e v f r"
+        },
+        {
+          "id": "L-TRANSITION-LMIDDLE-LINDEX-E8",
+          "text": "effc vvcc eer vcve fvfd erfe cdc rvr",
           "focus": "c d e v f r"
         }
       ],
@@ -2270,12 +3255,37 @@
         },
         {
           "id": "L-TRANSITION-RINDEX-RMIDDLE-E2",
-          "text": "kum, mu,k j, iimi immj ijiu",
+          "text": "kum imu kmj ,im iki mm iji",
           "focus": "m j u , k i"
         },
         {
           "id": "L-TRANSITION-RINDEX-RMIDDLE-E3",
-          "text": "mj ijku iu im, ,, mij, jki",
+          "text": "mji jkumi uim, ,,k ij, jki,",
+          "focus": "m j u , k i"
+        },
+        {
+          "id": "L-TRANSITION-RINDEX-RMIDDLE-E4",
+          "text": "kk, ,i,u ij imii ii,m kuum km",
+          "focus": "m j u , k i"
+        },
+        {
+          "id": "L-TRANSITION-RINDEX-RMIDDLE-E5",
+          "text": "kk, kiim ukkm i,uu ikj",
+          "focus": "m j u , k i"
+        },
+        {
+          "id": "L-TRANSITION-RINDEX-RMIDDLE-E6",
+          "text": "j, k,ji ikk ,iim mm ,jk u, ,iu",
+          "focus": "m j u , k i"
+        },
+        {
+          "id": "L-TRANSITION-RINDEX-RMIDDLE-E7",
+          "text": "i,km mkjk, ikmu mui kji",
+          "focus": "m j u , k i"
+        },
+        {
+          "id": "L-TRANSITION-RINDEX-RMIDDLE-E8",
+          "text": "kik ik,i kim kuum u,ii u,j, muk,",
           "focus": "m j u , k i"
         }
       ],
@@ -2320,12 +3330,37 @@
         },
         {
           "id": "L-LRING-STRETCH-E2",
-          "text": "224 23 22 51 42",
+          "text": "22 22 22 15 14 55",
           "focus": "2"
         },
         {
           "id": "L-LRING-STRETCH-E3",
-          "text": "314 12 11 24 22",
+          "text": "421 211 242 255",
+          "focus": "2"
+        },
+        {
+          "id": "L-LRING-STRETCH-E4",
+          "text": "221 12 253 54 22",
+          "focus": "2"
+        },
+        {
+          "id": "L-LRING-STRETCH-E5",
+          "text": "221 354 231 243",
+          "focus": "2"
+        },
+        {
+          "id": "L-LRING-STRETCH-E6",
+          "text": "221 241 132 121 42 121",
+          "focus": "2"
+        },
+        {
+          "id": "L-LRING-STRETCH-E7",
+          "text": "215 544 44 21 553",
+          "focus": "2"
+        },
+        {
+          "id": "L-LRING-STRETCH-E8",
+          "text": "252 122 115 221 422 221",
           "focus": "2"
         }
       ],
@@ -2369,12 +3404,37 @@
         },
         {
           "id": "L-RPINKY-OUTER-E2",
-          "text": "]][ [' [] ''[",
+          "text": "]] [[ [[ '' ''",
           "focus": "[ ] '"
         },
         {
           "id": "L-RPINKY-OUTER-E3",
-          "text": "]] '] ]' ']' ']",
+          "text": "]['] ]'' ]']'",
+          "focus": "[ ] '"
+        },
+        {
+          "id": "L-RPINKY-OUTER-E4",
+          "text": "][[ [' ][[ ]] [] '['",
+          "focus": "[ ] '"
+        },
+        {
+          "id": "L-RPINKY-OUTER-E5",
+          "text": "['' ]'] ]]' ]'] ''[",
+          "focus": "[ ] '"
+        },
+        {
+          "id": "L-RPINKY-OUTER-E6",
+          "text": "['[ ''[ [[' ][' ']] ]]",
+          "focus": "[ ] '"
+        },
+        {
+          "id": "L-RPINKY-OUTER-E7",
+          "text": "[] [''[ [] []] '['",
+          "focus": "[ ] '"
+        },
+        {
+          "id": "L-RPINKY-OUTER-E8",
+          "text": "]][ ''[ ]'[ [[] []]",
           "focus": "[ ] '"
         }
       ],
@@ -2420,12 +3480,37 @@
         },
         {
           "id": "L-RRING-STRETCH-E2",
-          "text": "699 06 69 68",
+          "text": "69 70 76 66 99",
           "focus": "9"
         },
         {
           "id": "L-RRING-STRETCH-E3",
-          "text": "099 068 667 09 967",
+          "text": "9806 9667 099",
+          "focus": "9"
+        },
+        {
+          "id": "L-RRING-STRETCH-E4",
+          "text": "70 997 76 69 868 76",
+          "focus": "9"
+        },
+        {
+          "id": "L-RRING-STRETCH-E5",
+          "text": "986 769 899 699 709",
+          "focus": "9"
+        },
+        {
+          "id": "L-RRING-STRETCH-E6",
+          "text": "70 089 90 990 877",
+          "focus": "9"
+        },
+        {
+          "id": "L-RRING-STRETCH-E7",
+          "text": "8799 9797 89 99 869",
+          "focus": "9"
+        },
+        {
+          "id": "L-RRING-STRETCH-E8",
+          "text": "986 009 896 969 079 689",
           "focus": "9"
         }
       ],
@@ -2503,6 +3588,26 @@
           "id": "L-SKILL-NUMBERS-E4",
           "text": "123 456 789 0 12 34 56 78 90 f4 j7 d3 k8 s2",
           "focus": "1 2 3 4 5 6 7 8"
+        },
+        {
+          "id": "L-SKILL-NUMBERS-E5",
+          "text": "10 20 30 40 50 60 70 80 90 100 205 309 408 507",
+          "focus": "1 2 3 4 5 6 7 8"
+        },
+        {
+          "id": "L-SKILL-NUMBERS-E6",
+          "text": "5f 6j 4f 7j 3d 8k 2s 9l 1a 0; 56 47 38 29 10",
+          "focus": "1 2 3 4 5 6 7 8"
+        },
+        {
+          "id": "L-SKILL-NUMBERS-E7",
+          "text": "2026 1984 3141 2718 1618 4096 8192 1024 512 256",
+          "focus": "1 2 3 4 5 6 7 8"
+        },
+        {
+          "id": "L-SKILL-NUMBERS-E8",
+          "text": "a12 s23 d34 f45 j67 k78 l89 ;90 f54 j76 d32 k89",
+          "focus": "1 2 3 4 5 6 7 8"
         }
       ],
       "outcome": "Reaches any number-row key and returns to home without losing the anchor.",
@@ -2573,6 +3678,26 @@
           "id": "L-SKILL-PUNCTUATION-E4",
           "text": "a; s. d, f; j. k, l; a. s, d; f. j, k; l. a, f;",
           "focus": ", . ; ' / [ ] a"
+        },
+        {
+          "id": "L-SKILL-PUNCTUATION-E5",
+          "text": "[a] [s] [d] [f] [j] [k] [l] 'as' 'if' 'do' 'it'",
+          "focus": ", . ; ' / [ ] a"
+        },
+        {
+          "id": "L-SKILL-PUNCTUATION-E6",
+          "text": "day/night, sun/moon; sea/sky. east/west, up/down.",
+          "focus": ", . ; ' / [ ] a"
+        },
+        {
+          "id": "L-SKILL-PUNCTUATION-E7",
+          "text": "it's fine, we'll see; don't rush, let's keep calm.",
+          "focus": ", . ; ' / [ ] a"
+        },
+        {
+          "id": "L-SKILL-PUNCTUATION-E8",
+          "text": "one, two, three; four, five. [six], [seven]; eight.",
+          "focus": ", . ; ' / [ ] a"
         }
       ],
       "outcome": "Reaches comma, period and semicolon accurately with the correct finger.",
@@ -2620,12 +3745,37 @@
         },
         {
           "id": "L-TRANSITION-LRING-LMIDDLE-E2",
-          "text": "csw cw xd wssd dww edcx sccw",
+          "text": "csw cw xd wss cdw de cxd cc",
           "focus": "x s w c d e"
         },
         {
           "id": "L-TRANSITION-LRING-LMIDDLE-E3",
-          "text": "eew cxd xsc wsex xede",
+          "text": "cee ccxd xsce sexe ede",
+          "focus": "x s w c d e"
+        },
+        {
+          "id": "L-TRANSITION-LRING-LMIDDLE-E4",
+          "text": "cwc dwwd wscd dwcc xx xxcd ese",
+          "focus": "x s w c d e"
+        },
+        {
+          "id": "L-TRANSITION-LRING-LMIDDLE-E5",
+          "text": "xwcx exc eecw ccd csxs",
+          "focus": "x s w c d e"
+        },
+        {
+          "id": "L-TRANSITION-LRING-LMIDDLE-E6",
+          "text": "ew cd dx xe dxx dxx wsx sdcw",
+          "focus": "x s w c d e"
+        },
+        {
+          "id": "L-TRANSITION-LRING-LMIDDLE-E7",
+          "text": "ssw dexww xx xc swe sd",
+          "focus": "x s w c d e"
+        },
+        {
+          "id": "L-TRANSITION-LRING-LMIDDLE-E8",
+          "text": "xcs edee scs wcs exsc scx",
           "focus": "x s w c d e"
         }
       ],
@@ -2674,12 +3824,37 @@
         },
         {
           "id": "L-TRANSITION-RMIDDLE-RRING-E2",
-          "text": "kol io. ,k. lill k,k k,,",
+          "text": "kol io .,k oli l.k k. ,,",
           "focus": ", k i . l o"
         },
         {
           "id": "L-TRANSITION-RMIDDLE-RRING-E3",
-          "text": ".,o ikk .k. ,kl ko, iko l.ki",
+          "text": ".,oi kk.. .i, lik ,.iko l.ki.",
+          "focus": ", k i . l o"
+        },
+        {
+          "id": "L-TRANSITION-RMIDDLE-RRING-E4",
+          "text": ",l ,,kl .k llo, lok .k. ,.l. i,i",
+          "focus": ", k i . l o"
+        },
+        {
+          "id": "L-TRANSITION-RMIDDLE-RRING-E5",
+          "text": "ilk kklk ,.ol ,o. o,, .lo oo,k",
+          "focus": ", k i . l o"
+        },
+        {
+          "id": "L-TRANSITION-RMIDDLE-RRING-E6",
+          "text": "lk,l io i.. iiki .oi li oi ki",
+          "focus": ", k i . l o"
+        },
+        {
+          "id": "L-TRANSITION-RMIDDLE-RRING-E7",
+          "text": "o,ki ik l..k .i ..,",
+          "focus": ", k i . l o"
+        },
+        {
+          "id": "L-TRANSITION-RMIDDLE-RRING-E8",
+          "text": "lol .k.. k.i, l.l lkl i.ll o.k",
           "focus": ", k i . l o"
         }
       ],
@@ -2724,12 +3899,37 @@
         },
         {
           "id": "L-LPINKY-STRETCH-E2",
-          "text": "341 412 443 542 23",
+          "text": "34 24 25 43 54 12",
           "focus": "1"
         },
         {
           "id": "L-LPINKY-STRETCH-E3",
-          "text": "14 44 215 11",
+          "text": "114 445 151 112",
+          "focus": "1"
+        },
+        {
+          "id": "L-LPINKY-STRETCH-E4",
+          "text": "11 253 33 221 33",
+          "focus": "1"
+        },
+        {
+          "id": "L-LPINKY-STRETCH-E5",
+          "text": "133 131 211 334 112",
+          "focus": "1"
+        },
+        {
+          "id": "L-LPINKY-STRETCH-E6",
+          "text": "154 211 533 51 14",
+          "focus": "1"
+        },
+        {
+          "id": "L-LPINKY-STRETCH-E7",
+          "text": "31 1142 2121 1121",
+          "focus": "1"
+        },
+        {
+          "id": "L-LPINKY-STRETCH-E8",
+          "text": "511 352 121 112 321 121",
           "focus": "1"
         }
       ],
@@ -2775,12 +3975,37 @@
         },
         {
           "id": "L-RPINKY-STRETCH-E2",
-          "text": "060 08 77 070 78",
+          "text": "06 00 07 70 00 80",
           "focus": "0"
         },
         {
           "id": "L-RPINKY-STRETCH-E3",
-          "text": "00 00 00 09",
+          "text": "006 006 096",
+          "focus": "0"
+        },
+        {
+          "id": "L-RPINKY-STRETCH-E4",
+          "text": "990 00 009 090 096 009",
+          "focus": "0"
+        },
+        {
+          "id": "L-RPINKY-STRETCH-E5",
+          "text": "060 908 080 767",
+          "focus": "0"
+        },
+        {
+          "id": "L-RPINKY-STRETCH-E6",
+          "text": "89 077 06 79 080",
+          "focus": "0"
+        },
+        {
+          "id": "L-RPINKY-STRETCH-E7",
+          "text": "007 06 98 0080 0060",
+          "focus": "0"
+        },
+        {
+          "id": "L-RPINKY-STRETCH-E8",
+          "text": "700 908 006 768 067 007",
           "focus": "0"
         }
       ],
@@ -2847,6 +4072,26 @@
           "id": "L-SKILL-WEAK-PINKY-E4",
           "text": "quick quiz jazz pizza plaza apple people poppy",
           "focus": "a q z 1 ; p ' /"
+        },
+        {
+          "id": "L-SKILL-WEAK-PINKY-E5",
+          "text": "aqua quail quart quilt quote quiet equip pique",
+          "focus": "a q z 1 ; p ' /"
+        },
+        {
+          "id": "L-SKILL-WEAK-PINKY-E6",
+          "text": "plaza zippy dizzy fuzzy jazzy fizzy crazy lazy",
+          "focus": "a q z 1 ; p ' /"
+        },
+        {
+          "id": "L-SKILL-WEAK-PINKY-E7",
+          "text": "papa's; opal's; plaza/quay; a/z; q/p; ;/; a'a;",
+          "focus": "a q z 1 ; p ' /"
+        },
+        {
+          "id": "L-SKILL-WEAK-PINKY-E8",
+          "text": "1a 1q 1z a1 q1 z1 p; ;p /; ;/ op po ap pa zp pz",
+          "focus": "a q z 1 ; p ' /"
         }
       ],
       "outcome": "Keeps each pinky on its key for extended runs without collapsing inward.",
@@ -2895,12 +4140,37 @@
         },
         {
           "id": "L-TRANSITION-LPINKY-LRING-E2",
-          "text": "sz waq swa as sa aqwx wx",
+          "text": "sz waq sw za asa aqw awx qa",
           "focus": "z a q x s w"
         },
         {
           "id": "L-TRANSITION-LPINKY-LRING-E3",
-          "text": "aaz ww qaz wxsw xza",
+          "text": "zww qazs xwwxx asa",
+          "focus": "z a q x s w"
+        },
+        {
+          "id": "L-TRANSITION-LPINKY-LRING-E4",
+          "text": "sww zx ss wqq qw wsx az",
+          "focus": "z a q x s w"
+        },
+        {
+          "id": "L-TRANSITION-LPINKY-LRING-E5",
+          "text": "asas xqa qazw xqx wqzz xaw xaq",
+          "focus": "z a q x s w"
+        },
+        {
+          "id": "L-TRANSITION-LPINKY-LRING-E6",
+          "text": "sxz wasa qqzz wxx awz aazz",
+          "focus": "z a q x s w"
+        },
+        {
+          "id": "L-TRANSITION-LPINKY-LRING-E7",
+          "text": "xqs zz qsq wsz assxz",
+          "focus": "z a q x s w"
+        },
+        {
+          "id": "L-TRANSITION-LPINKY-LRING-E8",
+          "text": "zqz qaww axa aaq sqq awsz waq asqs",
           "focus": "z a q x s w"
         }
       ],
@@ -2949,12 +4219,37 @@
         },
         {
           "id": "L-TRANSITION-RRING-RPINKY-E2",
-          "text": "p/o p;po ;.o /oo; pp.p /l/ o.",
+          "text": "p/ pp po/ .o; oo; pp. o/l .o.",
           "focus": ". l o / ; p"
         },
         {
           "id": "L-TRANSITION-RRING-RPINKY-E3",
-          "text": "l.. p; ll/. l. o;",
+          "text": "lp.l ;;ll/ .l. o;l",
+          "focus": ". l o / ; p"
+        },
+        {
+          "id": "L-TRANSITION-RRING-RPINKY-E4",
+          "text": ".l; ;./. l. pp o/;/ ;l ;o oolo",
+          "focus": ". l o / ; p"
+        },
+        {
+          "id": "L-TRANSITION-RRING-RPINKY-E5",
+          "text": "oop. /pl; poop o;.. ;o.l",
+          "focus": ". l o / ; p"
+        },
+        {
+          "id": "L-TRANSITION-RRING-RPINKY-E6",
+          "text": "o. ;l p./ .. .ppl o/.",
+          "focus": ". l o / ; p"
+        },
+        {
+          "id": "L-TRANSITION-RRING-RPINKY-E7",
+          "text": "pp ;;. // p;p/; /;/p/ l. /.llo",
+          "focus": ". l o / ; p"
+        },
+        {
+          "id": "L-TRANSITION-RRING-RPINKY-E8",
+          "text": "p.ol p;po .;;l /p/ ol;; .o. lp/",
           "focus": ". l o / ; p"
         }
       ],
@@ -3040,6 +4335,26 @@
         {
           "id": "L-SKILL-COORDINATION-E4",
           "text": "when the work is even the speed will follow the hand",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-COORDINATION-E5",
+          "text": "bright morning light falls across the quiet wooden desk",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-COORDINATION-E6",
+          "text": "each smooth stroke builds muscle memory without haste",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-COORDINATION-E7",
+          "text": "clean typing flows best when both hands share the load",
+          "focus": "a s d f g h j k"
+        },
+        {
+          "id": "L-SKILL-COORDINATION-E8",
+          "text": "small gains every single day add up to lasting skill",
           "focus": "a s d f g h j k"
         }
       ],

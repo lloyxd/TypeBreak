@@ -263,7 +263,7 @@ export async function lessonPage({ params }) {
     : null;
 
   const startAll = h('button.primary', {
-    onClick: () => navigate(`/practice?lesson=${encodeURIComponent(lesson.id)}&ex=0`),
+    onClick: () => navigate(`/practice?lesson=${encodeURIComponent(lesson.id)}`),
   }, progress?.attempts ? 'Continue' : 'Start');
 
   return [
